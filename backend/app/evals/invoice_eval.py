@@ -202,6 +202,7 @@ def aggregate(results: list[InvoiceResult], cost_usd: float) -> tuple[EvalMetric
         ),
         Section("Planted errors", _planted_lines(planted)),
         Section("Letters and the locked PDF", _special_lines(results)),
+        Section("Invoices whose JSON failed the schema", _invalid_lines(invoices)),
         Section("The 10 worst invoices", _worst_lines(invoices)),
         Section("Tiny eval (the EVAL.md cases that run in-process)", tiny_cases(results)),
     ]
@@ -245,6 +246,19 @@ def _special_lines(results: list[InvoiceResult]) -> list[str]:
             ok = p.doc_type == "unknown" and p.status == "needs_review"
         rows.append([r.row["id"], r.row["kind"], r.row["rendition"], expected, got, "pass" if ok else "FAIL"])
     return table(["file", "kind", "rendition", "expected", "got", "result"], rows)
+
+
+def _invalid_lines(invoices: list[InvoiceResult]) -> list[str]:
+    """JSON validity misses, with the validator's words. A planted missing invoice number SHOULD be invalid."""
+    out = []
+    for r in invoices:
+        ext = r.processed.extraction
+        if ext and ext.valid:
+            continue
+        why = "; ".join(ext.validation_errors[:3]) if ext else f"no extraction (type {r.processed.doc_type})"
+        planted = f", planted {r.planted['kind']}" if r.planted else ""
+        out.append(f"- {r.row['file']} ({r.row['layout']}, {r.row['rendition']}{planted}): {why}")
+    return out or ["- none"]
 
 
 def _worst_lines(invoices: list[InvoiceResult]) -> list[str]:

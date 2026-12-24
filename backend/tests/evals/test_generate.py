@@ -69,6 +69,22 @@ def test_clean_pdf_prints_the_answer_key_values(tiny: Path) -> None:
             assert f["invoice_number"] in text
 
 
+def test_clean_claim_packets_break_no_case_rule() -> None:
+    """Only planted packets may fail a case rule: the generator itself must not create accidental mismatches."""
+    from eval.claims import make_packet
+
+    for i in range(40):
+        packet = make_packet(random.Random(f"clean-{i}"), "c", date(2026, 12, 1), None)
+        docs = {d.doc_type: d.fields for d in packet.docs}
+        invoices = [d.fields for d in packet.docs if d.doc_type == "invoice"]
+        claim, policy = docs["claim_form"], docs["policy"]
+        assert claim["policy_number"] == policy["policy_number"]
+        assert claim["claimant_name"] == policy["policyholder_name"] == docs["medical_report"]["patient_name"]
+        assert policy["period_start"] <= claim["incident_date"] <= policy["period_end"]
+        assert claim["claimed_amount"] == round(sum(f["total"] for f in invoices), 2)
+        assert claim["claimed_amount"] <= policy["coverage_limit"]
+
+
 def test_locked_pdf_needs_a_password(tiny: Path) -> None:
     row = next(r for r in _key(tiny, "invoices-synthetic") if r["kind"] == "locked")
     reader = pypdf.PdfReader(tiny / row["file"])

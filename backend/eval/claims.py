@@ -147,7 +147,8 @@ def make_packet(rng: random.Random, packet_id: str, as_of: date, planted: str | 
     claimed = invoice_sum
     if planted == "claimed_not_invoices":
         claimed = round(invoice_sum + rng.randint(150, 900), 2)
-    limit = float(rng.choice((25000, 50000, 100000)))
+    # a clean packet must be within its limit, with room to spare
+    limit = float(rng.choice([x for x in (25000, 50000, 100000, 250000) if x >= claimed * 1.2][:3]))
     if planted == "over_limit":
         limit = float(int(invoice_sum * 0.6) // 100 * 100) or round(invoice_sum / 2, 2)
     excess = float(rng.choice((250, 500, 1000)))

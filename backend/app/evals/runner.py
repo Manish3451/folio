@@ -135,7 +135,7 @@ def run_eval(
         n_inv = sum(r["kind"] == "invoice" for r in rows)
         documents = len(rows)
         description = [
-            f"Dataset: {documents} SYNTHETIC files = {n_inv} invoices ({info['seed']=} seed), "
+            f"Dataset: {documents} SYNTHETIC files = {n_inv} invoices (seed {info['seed']}), "
             f"{sum(r['kind'] == 'letter' for r in rows)} vendor letters, {sum(r['kind'] == 'locked' for r in rows)} "
             f"password-protected PDF. Layouts: {', '.join(info['layouts'])}. Renditions: clean text PDF, office scan "
             "(image-only PDF or PNG, tilt 0.5-3 degrees, dust, JPEG artefacts), phone photo (perspective, tilt, uneven "
