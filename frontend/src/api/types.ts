@@ -54,6 +54,8 @@ export interface FieldSpec {
   labels: string[];
   enum_values: string[];
   columns: FieldSpec[];
+  /** The value may be printed without a label as the letterhead (big name at the top of page 1). */
+  letterhead: boolean;
 }
 
 export interface DocSchema {
