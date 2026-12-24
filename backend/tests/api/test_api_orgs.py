@@ -115,3 +115,12 @@ def test_update_org_usage_and_providers(client: TestClient) -> None:
 def test_validation_errors_are_one_sentence(client: TestClient) -> None:
     r = client.post("/v1/orgs", json={"name": "x"}, headers=as_user(ANA))
     assert r.status_code == 422 and isinstance(r.json()["detail"], str) and "name" in r.json()["detail"]
+
+
+def test_only_owner_changes_the_spend_cap(client: TestClient) -> None:
+    create_org(client, ANA)
+    client.post("/v1/org/invitations", json={"email": BEN, "role": "admin"}, headers=as_user(ANA))
+    r = client.patch("/v1/org/providers", json={"spend_cap_usd": 5}, headers=as_user(BEN))
+    assert r.status_code == 403
+    assert client.patch("/v1/org/providers", json={"spend_cap_usd": 5}, headers=as_user(ANA)).status_code == 200
+    assert client.get("/v1/org/usage", headers=as_user(ANA)).json()["spend_cap_usd"] == 5.0

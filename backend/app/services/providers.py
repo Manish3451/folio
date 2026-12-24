@@ -17,6 +17,7 @@ from app.core.config import Settings
 from app.repositories.accounts import MembersRepository
 from app.schemas import api
 from app.services import events
+from app.services.errors import Forbidden
 
 SWITCHES = ("llm_enabled", "vlm_enabled", "embeddings_enabled", "rerank_enabled")
 
@@ -118,6 +119,8 @@ def list_providers(session: Session, ctx: OrgContext, settings: Settings) -> lis
 def update_providers(
     session: Session, ctx: OrgContext, settings: Settings, body: api.ProvidersUpdate
 ) -> list[api.ProviderStatus]:
+    if body.spend_cap_usd is not None and ctx.role != "owner":
+        raise Forbidden("only an owner can change the monthly spend cap (it is billing)")
     org = MembersRepository(session, ctx.org_id).org()
     changes = body.model_dump(exclude_none=True)
     # Reassign (not mutate) so SQLAlchemy sees the JSONB column changed.
