@@ -8,6 +8,7 @@ The pipeline view and the document timeline are just these rows in order.
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.orm import Session
@@ -36,6 +37,9 @@ def record(
         actor_id=actor_id,
         data=data or {},
         duration_ms=duration_ms,
+        # The wall clock, not Postgres now(): now() is when the TRANSACTION began, so a long stage's event
+        # would sort before the per-page events written while it ran.
+        created_at=datetime.now(UTC),
     )
     session.add(event)
     session.flush()
