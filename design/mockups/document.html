@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document viewer | Folio mockup</title>
+<meta name="description" content="Document viewer">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html" aria-current="page"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><p class="crumbs"><a href="inbox.html">Documents</a> / KOS-20431.pdf</p><h1>KOS-20431.pdf</h1><p>Invoice, 1 page, read with plain text. Click a field to see its box on the page.</p></div><span class="grow"></span><span class="tag ok">done</span><a class="btn btn--card sm" href="document.html?format=json">Download JSON</a><a class="btn btn--card sm" href="review.html">Send to review</a></div>
+<div class="viewer">
+  <section class="pagebox" aria-label="Original page"><div class="tools"><span>Page 1 of 1</span><span class="grow"></span><span>Boxes show where each value was read</span></div>
+    <div class="sheet stock" role="img" aria-label="Sample invoice KOS-20431 from Kestrel Office Supply, made up">
+  <p class="vname on" id="doc-vendor" data-ev="vendor">Kestrel Office Supply</p>
+  <div class="muted">14 Larchmont Way, Unit 3, Example City</div>
+  <div class="muted">Tax ID <span id="doc-taxid" data-ev="tax id" class="fig">EX-55-0192</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>Invoice</span><span id="doc-number" data-ev="invoice no." class="fig">KOS-20431</span></div>
+  <div class="row"><span>Issued</span><span id="doc-date" data-ev="issue date" class="fig">02 Dec 2026</span></div>
+  <div class="row"><span>Due</span><span class="fig">01 Jan 2027</span></div>
+  <div class="row"><span>Bill to</span><span id="doc-buyer" data-ev="buyer">Harbor &amp; Pine Distribution</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>A4 paper, 80 gsm, box of 5</span><span class="fig">40 x 6.50</span><span class="fig" >260.00</span></div><div class="row"><span>Toner cartridge TK-88</span><span class="fig">6 x 84.00</span><span class="fig" >504.00</span></div><div class="row"><span>Task chair, grey</span><span class="fig">4 x 189.00</span><span class="fig" id="doc-l2" data-ev="line 3">756.00</span></div><div class="row"><span>Delivery</span><span class="fig">1 x 45.00</span><span class="fig" >45.00</span></div>
+  <div class="row"><span>Subtotal</span><span id="doc-sub" data-ev="subtotal" class="fig">1,565.00</span></div>
+  <div class="row"><span>Tax 8%</span><span id="doc-tax" data-ev="tax" class="fig">125.20</span></div>
+  <div class="row total"><span>Total due (USD)</span><span id="doc-total" data-ev="total" class="fig">1,690.20</span></div>
+  <div class="stampline">Pay within 30 days to account ending 4471. SAMPLE DOCUMENT, made up.</div>
+</div>
+  </section>
+  <div style="display:grid;gap:var(--space-lg)">
+    <section class="panel"><header><h2>Extracted fields</h2><span class="grow"></span><span class="sub">schema invoice v3, rules only, cost $0.000</span></header>
+      <ul class="fields"><li><button type="button" data-target="doc-vendor" aria-pressed="true"><span class="name">vendor_name</span><span class="conf">0.99</span><span class="val">Kestrel Office Supply</span><span></span><span class="quote">page 1, quote “Kestrel Office Supply”</span><span class="checks"><span class="tag ok">quote found</span><span class="tag ok">on vendor list</span></span></button></li><li><button type="button" data-target="doc-taxid" aria-pressed="false"><span class="name">vendor_tax_id</span><span class="conf">0.62</span><span class="val">EX-55-0192</span><span></span><span class="quote">page 1, quote “Tax ID EX-55-0192”</span><span class="checks"><span class="tag ok">quote found</span><span class="tag ">OCR line 0.62</span></span></button></li><li><button type="button" data-target="doc-number" aria-pressed="false"><span class="name">invoice_number</span><span class="conf">0.99</span><span class="val">KOS-20431</span><span></span><span class="quote">page 1, quote “Invoice KOS-20431”</span><span class="checks"><span class="tag ok">quote found</span><span class="tag ok">not a duplicate</span></span></button></li><li><button type="button" data-target="doc-date" aria-pressed="false"><span class="name">issue_date</span><span class="conf">0.98</span><span class="val">2026-12-02</span><span></span><span class="quote">page 1, quote “Issued 02 Dec 2026”</span><span class="checks"><span class="tag ok">quote found</span><span class="tag ok">not in future</span></span></button></li><li><button type="button" data-target="doc-buyer" aria-pressed="false"><span class="name">buyer_name</span><span class="conf">0.97</span><span class="val">Harbor & Pine Distribution</span><span></span><span class="quote">page 1, quote “Bill to Harbor & Pine Distribution”</span><span class="checks"><span class="tag ok">quote found</span></span></button></li><li><button type="button" data-target="doc-l2" aria-pressed="false"><span class="name">line_items[2].amount</span><span class="conf">0.96</span><span class="val">756.00</span><span></span><span class="quote">page 1, quote “Task chair, grey 4 x 189.00 756.00”</span><span class="checks"><span class="tag ok">4 x 189.00 = 756.00</span></span></button></li><li><button type="button" data-target="doc-sub" aria-pressed="false"><span class="name">subtotal</span><span class="conf">0.98</span><span class="val">1565.00</span><span></span><span class="quote">page 1, quote “Subtotal 1,565.00”</span><span class="checks"><span class="tag ok">lines add up</span></span></button></li><li><button type="button" data-target="doc-tax" aria-pressed="false"><span class="name">tax</span><span class="conf">0.98</span><span class="val">125.20</span><span></span><span class="quote">page 1, quote “Tax 8% 125.20”</span><span class="checks"><span class="tag ok">8% of subtotal</span></span></button></li><li><button type="button" data-target="doc-total" aria-pressed="false"><span class="name">total</span><span class="conf">0.99</span><span class="val">1690.20</span><span></span><span class="quote">page 1, quote “Total due (USD) 1,690.20”</span><span class="checks"><span class="tag ok">subtotal + tax = total</span></span></button></li></ul></section>
+    <section class="panel"><header><h2>Checks</h2><span class="grow"></span><span class="sub">6 passed, 1 warning</span></header>
+      <ul class="checklist">
+        <li><span class="tag ok">pass</span><span>Schema valid<span class="sub">JSON matches invoice v3</span></span></li>
+        <li><span class="tag ok">pass</span><span>Required fields present<span class="sub">vendor, number, issue date, total</span></span></li>
+        <li><span class="tag ok">pass</span><span>Arithmetic<span class="sub">260.00 + 504.00 + 756.00 + 45.00 = 1,565.00; 1,565.00 + 125.20 = 1,690.20</span></span></li>
+        <li><span class="tag ok">pass</span><span>Every quote is on its page<span class="sub">9 of 9 fields</span></span></li>
+        <li><span class="tag ok">pass</span><span>Not a duplicate<span class="sub">no earlier KOS-20431 from this vendor</span></span></li>
+        <li><span class="tag ok">pass</span><span>Vendor on approved list</span></li>
+        <li><span class="tag ">warn</span><span>Low OCR confidence on tax id<span class="sub">0.62, below 0.8; not blocking for this field</span></span></li>
+      </ul></section>
+  </div>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+<script src="viewer.js"></script>
+</body>
+</html>

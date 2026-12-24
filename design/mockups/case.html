@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case view | Folio mockup</title>
+<meta name="description" content="Case view">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html" aria-current="page"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><p class="crumbs"><a href="case.html">Cases</a> / CLM-2026-0418</p><h1>CLM-2026-0418, burst pipe in kitchen</h1><p>Insurance claim. Claimant Daniel Ferreira (made up). 9 documents, 22 pages.</p></div><span class="grow"></span><span class="tag fail">needs review</span><a class="btn btn--card sm" href="upload.html">Add documents</a></div>
+<div class="grid-main">
+  <div style="display:grid;gap:var(--space-lg)">
+    <section class="panel"><header><h2>Cross-document checks</h2><span class="grow"></span><span class="sub">3 passed, 1 failed, 1 needs a person</span></header>
+      <ul class="checklist">
+        <li><span class="tag ok">pass</span><span>Same policy number on every document<span class="sub">HP-88213-B on claim form p.1, policy p.1, both invoices</span></span></li>
+        <li><span class="tag ok">pass</span><span>Incident date inside the policy period<span class="sub">14 Nov 2026 is within 01 Mar 2026 to 28 Feb 2027 (policy p.1)</span></span></li>
+        <li><span class="tag ok">pass</span><span>Claimant name matches<span class="sub">claim form p.1 and policy p.1</span></span></li>
+        <li><span class="tag fail">fail</span><span>Claimed amount equals the invoices<span class="sub">claim form says 6,450.00; invoices add up to 1,180.00 + 5,800.00 = 6,980.00</span></span></li>
+        <li><span class="tag ">person</span><span>Photos show water damage<span class="sub">vision model is off, so a person looks at the 4 photos</span></span></li>
+      </ul></section>
+    <section class="panel"><header><h2>Coverage question</h2><span class="grow"></span><a class="chip" href="ask.html">Ask another</a></header>
+      <div class="answer">
+        <p><strong>Is water damage from a burst pipe covered, and up to what amount?</strong></p>
+        <p>Yes, sudden and accidental water escape from a fixed pipe is covered <a class="cite" href="#">policy p.4</a>. Damage from a slow leak over weeks is excluded <a class="cite" href="#">policy p.7</a>. The limit for this section is 10,000.00 with a 250.00 excess <a class="cite" href="#">policy p.2</a>. The claim form describes a pipe that “split overnight” <a class="cite" href="#">claim form p.1</a>, which reads as sudden.</p>
+        <p class="sub">Answer drafted from 4 cited passages. A person makes the coverage decision.</p>
+      </div></section>
+  </div>
+  <section class="panel"><header><h2>Documents</h2></header>
+    <table class="table"><tbody><tr><td><a href="document.html">claim_form_0418.pdf</a><span class="sub">Claim form, 2 p.</span></td><td><span class="tag ok">done</span></td></tr><tr><td><a href="document.html">policy_HP-88213-B.pdf</a><span class="sub">Policy, 12 p.</span></td><td><span class="tag ok">done</span></td></tr><tr><td><a href="document.html">plumber_invoice.pdf</a><span class="sub">Invoice, 1 p.</span></td><td><span class="tag ok">done</span></td></tr><tr><td><a href="document.html">flooring_invoice.pdf</a><span class="sub">Invoice, 2 p.</span></td><td><span class="tag ok">done</span></td></tr><tr><td><a href="document.html">medical_note.pdf</a><span class="sub">Medical report, 1 p.</span></td><td><span class="tag ok">done</span></td></tr><tr><td><a href="document.html">IMG_2204.jpeg to IMG_2207.jpeg</a><span class="sub">Photos (4), 4 p.</span></td><td><span class="tag ok">done</span></td></tr></tbody></table></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

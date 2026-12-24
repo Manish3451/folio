@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API keys and webhooks | Folio mockup</title>
+<meta name="description" content="API keys and webhooks">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html" aria-current="page"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>API keys and webhooks</h1><p>Keys belong to the organisation. A key is shown once, then only its last four characters.</p></div><span class="grow"></span><button class="btn btn--ink sm">New API key</button></div>
+<section class="panel"><header><h2>API keys</h2></header><table class="table"><thead><tr><th>Name</th><th>Key</th><th>Created by</th><th>Last used</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+<tbody><tr><td>ERP sync</td><td class="fig">fol_live_…8k2Q</td><td>Asha Verma</td><td>3 min ago</td><td><button class="btn btn--card sm">Revoke</button></td></tr>
+<tr><td>Claims portal</td><td class="fig">fol_live_…Tz71</td><td>Jonas Weller</td><td>yesterday</td><td><button class="btn btn--card sm">Revoke</button></td></tr>
+<tr><td>Old test key</td><td class="fig">fol_test_…a0P3</td><td>Asha Verma</td><td><span class="tag soft">revoked</span></td><td></td></tr></tbody></table></section>
+<div class="grid2">
+  <section class="panel"><header><h2>Webhooks</h2><span class="grow"></span><button class="btn btn--card sm">Add endpoint</button></header>
+    <table class="table"><tbody><tr><td>https://erp.example.com/folio<span class="sub">document.done, document.needs_review</span></td><td><span class="tag ok">200 ok</span></td></tr>
+    <tr><td>https://claims.example.com/hooks<span class="sub">case.updated</span></td><td><span class="tag fail">3 failed, retrying</span></td></tr></tbody></table></section>
+  <section class="panel"><header><h2>Checking a webhook</h2></header><div class="body"><pre class="code">X-Folio-Signature: t=1766570000,v1=5d1f...
+body: {"event": "document.done", "document_id": "doc_7Hq2"}
+
+expected = hmac_sha256(secret, t + "." + body)
+accept only if equal and t is under 5 minutes old</pre></div></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

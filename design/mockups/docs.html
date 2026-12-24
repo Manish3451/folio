@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs and API | Folio mockup</title>
+<meta name="description" content="Docs and API">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="container nav">
+  <a class="mark" href="landing.html">Folio</a>
+  <nav aria-label="Main" style="display:contents"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html" aria-current="page">Docs</a><a href="login.html">Log in</a></nav>
+  <a class="btn btn--card sm" href="signup.html">Start free</a>
+</header>
+<main>
+
+<section class="page-head container">
+  <h1>The API in one page.</h1>
+  <p class="lead">JSON over HTTPS, signed in or with an organisation API key.</p>
+</section>
+<section class="container split" style="padding-bottom:var(--space-3xl)">
+  <table class="api">
+    <thead><tr><th>call</th><th>what it does</th></tr></thead>
+    <tbody>
+      <tr><td>POST /v1/documents</td><td>Upload a file. Returns 202 with document_id and status queued. Send Idempotency-Key to make retries safe.</td></tr>
+      <tr><td>POST /v1/cases</td><td>Make a case, then add documents to it.</td></tr>
+      <tr><td>GET /v1/documents/{id}</td><td>Status, type, JSON, every field with page, box, quote and checks.</td></tr>
+      <tr><td>GET /v1/documents/{id}/events</td><td>The pipeline timeline, with the strategy chosen for each page.</td></tr>
+      <tr><td>GET /v1/review</td><td>The review queue. POST a decision: approve, correct or reject.</td></tr>
+      <tr><td>POST /v1/ask</td><td>A question over documents or a case. Returns an answer and citations.</td></tr>
+      <tr><td>/v1/schemas, /v1/rules</td><td>Edit templates and checks.</td></tr>
+      <tr><td>/v1/webhooks</td><td>document.done and document.needs_review, signed with HMAC.</td></tr>
+    </tbody>
+  </table>
+  <div class="stock code"><pre>GET /v1/documents/doc_7Hq2
+
+{
+  "status": "needs_review",
+  "doc_type": "invoice",
+  "data": { "total": 2952.00, ... },
+  "fields": [{
+    "path": "total",
+    "value": 2952.00,
+    "confidence": 0.97,
+    "page": 1,
+    "box": [0.71, 0.86, 0.92, 0.89],
+    "quote": "Total due (USD) 2,952.00"
+  }],
+  "checks": [{
+    "name": "arithmetic.total",
+    "status": "fail",
+    "message": "2400.00 + 192.00 = 2592.00, not 2952.00"
+  }]
+}</pre></div>
+</section>
+
+</main>
+<footer class="footer"><div class="container">
+  <p class="mast">Folio</p>
+  <nav aria-label="Footer"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs and API</a><a href="login.html">Log in</a><a href="index.html">All mockup pages</a></nav>
+  <p class="note">Sample data: every company, person, document and number on this page is made up. Folio is a working name. Mockup, December 2026.</p>
+</div></footer>
+</body>
+</html>

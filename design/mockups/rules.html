@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification rules | Folio mockup</title>
+<meta name="description" content="Verification rules">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html" aria-current="page"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Verification rules</h1><p>Checks run in plain code after extraction. A blocking rule that fails sends the document to review.</p></div><span class="grow"></span><button class="btn btn--card sm">Test on last 200 documents</button><button class="btn btn--ink sm">Add rule</button></div>
+<div class="tabs"><a href="rules.html" aria-current="page">Invoice</a><a href="rules.html?t=claim">Insurance claim case</a></div>
+<section class="panel"><table class="table"><thead><tr><th>Rule</th><th>Kind</th><th>What it checks</th><th>Blocking</th><th>On</th></tr></thead>
+<tbody><tr><td class='fig'>arithmetic.lines</td><td>arithmetic</td><td>sum(line_items.amount) = subtotal, within 0.01</td><td>yes</td><td><input type='checkbox' aria-label='arithmetic.lines on' checked></td></tr><tr><td class='fig'>arithmetic.total</td><td>arithmetic</td><td>subtotal + tax = total, within 0.01</td><td>yes</td><td><input type='checkbox' aria-label='arithmetic.total on' checked></td></tr><tr><td class='fig'>evidence.quote</td><td>evidence</td><td>every quote is on its page and holds its value</td><td>yes</td><td><input type='checkbox' aria-label='evidence.quote on' checked></td></tr><tr><td class='fig'>required</td><td>schema</td><td>required fields present</td><td>yes</td><td><input type='checkbox' aria-label='required on' checked></td></tr><tr><td class='fig'>duplicate</td><td>business</td><td>vendor_name + invoice_number not seen before</td><td>yes</td><td><input type='checkbox' aria-label='duplicate on' checked></td></tr><tr><td class='fig'>dates.not_future</td><td>business</td><td>issue_date <= today</td><td>no</td><td><input type='checkbox' aria-label='dates.not_future on' checked></td></tr><tr><td class='fig'>dates.order</td><td>business</td><td>due_date >= issue_date</td><td>no</td><td><input type='checkbox' aria-label='dates.order on' checked></td></tr><tr><td class='fig'>vendor.approved</td><td>business</td><td>vendor_name in list 'approved vendors' (41)</td><td>yes</td><td><input type='checkbox' aria-label='vendor.approved on' checked></td></tr><tr><td class='fig'>confidence.min</td><td>confidence</td><td>field confidence >= 0.8 on required fields</td><td>yes</td><td><input type='checkbox' aria-label='confidence.min on' checked></td></tr><tr><td class='fig'>total.limit</td><td>business</td><td>total <= 25,000.00 or a second approver</td><td>yes</td><td><input type='checkbox' aria-label='total.limit on' ></td></tr></tbody></table></section>
+<section class="panel"><header><h2>Test run: total.limit on the last 200 documents</h2><span class="grow"></span><span class="sub">dry run, nothing changes</span></header>
+  <div class="body"><dl class="kv"><dt>Would fail</dt><dd class="fig">3 documents</dd><dt>Would send to review</dt><dd class="fig">3 more than today (review rate 11.5% to 13.0%)</dd><dt>Examples</dt><dd><a href="document.html">QEL-3301.pdf</a>, <a href="document.html">ALD-5490.pdf</a>, <a href="document.html">BW-7702.pdf</a></dd></dl></div></section><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

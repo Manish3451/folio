@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics | Folio mockup</title>
+<meta name="description" content="Analytics">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html" aria-current="page"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Analytics</h1><p>Last 14 days.</p></div><span class="grow"></span><a class="chip" href="analytics.html?range=14d" aria-current="true">14 days</a><a class="chip" href="analytics.html?range=90d">90 days</a></div>
+<div class="stats"><div><b>983</b><span>documents</span></div><div><b>81.4%</b><span>straight through, no person</span></div><div><b>16.9%</b><span>sent to review</span></div><div><b>14 s</b><span>median time to done</span></div></div>
+<div class="grid-main">
+  <section class="panel"><header><h2>Documents per day</h2><span class="grow"></span><span class="legend"><span>processed</span><span class="rev">sent to review</span></span></header>
+    <div class="body"><div class="cols" role="img" aria-label="Documents per day over 14 days, sample"><i style="height:62%" title="62 documents"></i><i class="rev" style="height:9%" title="9 to review"></i><i style="height:71%" title="71 documents"></i><i class="rev" style="height:12%" title="12 to review"></i><i style="height:58%" title="58 documents"></i><i class="rev" style="height:8%" title="8 to review"></i><i style="height:80%" title="80 documents"></i><i class="rev" style="height:11%" title="11 to review"></i><i style="height:94%" title="94 documents"></i><i class="rev" style="height:17%" title="17 to review"></i><i style="height:40%" title="40 documents"></i><i class="rev" style="height:6%" title="6 to review"></i><i style="height:22%" title="22 documents"></i><i class="rev" style="height:3%" title="3 to review"></i><i style="height:88%" title="88 documents"></i><i class="rev" style="height:13%" title="13 to review"></i><i style="height:97%" title="97 documents"></i><i class="rev" style="height:15%" title="15 to review"></i><i style="height:91%" title="91 documents"></i><i class="rev" style="height:12%" title="12 to review"></i><i style="height:104%" title="104 documents"></i><i class="rev" style="height:18%" title="18 to review"></i><i style="height:99%" title="99 documents"></i><i class="rev" style="height:14%" title="14 to review"></i><i style="height:46%" title="46 documents"></i><i class="rev" style="height:7%" title="7 to review"></i><i style="height:31%" title="31 documents"></i><i class="rev" style="height:4%" title="4 to review"></i></div><div class="axis"><span>11 Dec</span><span>17 Dec</span><span>24 Dec</span></div></div></section>
+  <section class="panel"><header><h2>Why documents went to review</h2></header><div class="body hbars">
+    <div><span>Low confidence</span><span class="bar"><i style="width:42%"></i></span><b>42%</b></div>
+    <div><span>Arithmetic</span><span class="bar"><i style="width:23%"></i></span><b>23%</b></div>
+    <div><span>Unknown type</span><span class="bar"><i style="width:15%"></i></span><b>15%</b></div>
+    <div><span>Missing field</span><span class="bar"><i style="width:12%"></i></span><b>12%</b></div>
+    <div><span>Case mismatch</span><span class="bar"><i style="width:8%"></i></span><b>8%</b></div>
+  </div></section>
+</div>
+<section class="panel"><table class="table"><thead><tr><th>Document type</th><th class="num">Documents</th><th class="num">Straight through</th><th class="num">p50 latency</th><th class="num">p95 latency</th><th class="num">Cost per doc</th></tr></thead>
+<tbody><tr><td>Invoice</td><td class="num">812</td><td class="num">84.0%</td><td class="num">12 s</td><td class="num">41 s</td><td class="num">$0.000</td></tr>
+<tr><td>Claim form</td><td class="num">41</td><td class="num">63.4%</td><td class="num">18 s</td><td class="num">52 s</td><td class="num">$0.000</td></tr>
+<tr><td>Policy</td><td class="num">39</td><td class="num">92.3%</td><td class="num">26 s</td><td class="num">70 s</td><td class="num">$0.000</td></tr>
+<tr><td>Unknown</td><td class="num">91</td><td class="num">0%</td><td class="num">6 s</td><td class="num">15 s</td><td class="num">$0.000</td></tr></tbody></table></section><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

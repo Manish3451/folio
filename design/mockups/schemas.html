@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schemas | Folio mockup</title>
+<meta name="description" content="Schemas">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html" aria-current="page"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Schemas</h1><p>What to pull out of each document type. Changes make a new version; old results keep theirs.</p></div><span class="grow"></span><a class="btn btn--card sm" href="schemas.html?new=1">New document type</a><button class="btn btn--ink sm">Save as v4</button></div>
+<div class="tabs"><a href="schemas.html" aria-current="page">Invoice v3</a><a href="schemas.html?t=claim">Claim form v1</a><a href="schemas.html?t=policy">Policy v1</a><a href="schemas.html?t=unknown">Unknown</a></div>
+<div class="grid-main">
+  <section class="panel"><header><h2>Fields</h2><span class="grow"></span><button class="btn btn--card sm">Add field</button></header>
+    <table class="table"><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description, told to the model</th><th>Label hints, for rules</th></tr></thead>
+    <tbody><tr><td class='fig'>vendor_name</td><td>text</td><td>yes</td><td>Company that sent the invoice</td><td>vendor, from</td></tr><tr><td class='fig'>vendor_tax_id</td><td>text</td><td>no</td><td>Vendor tax or VAT number</td><td>tax id, vat</td></tr><tr><td class='fig'>invoice_number</td><td>text</td><td>yes</td><td>Invoice number as printed</td><td>invoice, invoice no</td></tr><tr><td class='fig'>issue_date</td><td>date</td><td>yes</td><td>Date the invoice was issued</td><td>issued, date</td></tr><tr><td class='fig'>due_date</td><td>date</td><td>no</td><td>Payment due date</td><td>due</td></tr><tr><td class='fig'>line_items[]</td><td>table</td><td>no</td><td>description, quantity, unit price, amount</td><td>table</td></tr><tr><td class='fig'>subtotal</td><td>money</td><td>no</td><td>Before tax</td><td>subtotal</td></tr><tr><td class='fig'>tax</td><td>money</td><td>no</td><td>Tax amount</td><td>tax, vat</td></tr><tr><td class='fig'>total</td><td>money</td><td>yes</td><td>Amount due</td><td>total, amount due</td></tr></tbody></table></section>
+  <section class="panel"><header><h2>As JSON Schema</h2></header><pre class="editor">{
+  "title": "Invoice",
+  "version": 3,
+  "type": "object",
+  "required": ["vendor_name",
+    "invoice_number", "issue_date",
+    "total"],
+  "properties": {
+    "total": {
+      "type": "number",
+      "description": "Amount due"
+    },
+    …
+  }
+}</pre></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

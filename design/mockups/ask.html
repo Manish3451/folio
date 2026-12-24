@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask | Folio mockup</title>
+<meta name="description" content="Ask">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html" aria-current="page"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Ask across documents</h1><p>Answers come only from your documents, and every sentence cites a page.</p></div><span class="grow"></span></div>
+<form class="filters" action="ask.html"><label class="visually-hidden" for="ask">Question</label>
+  <input id="ask" class="search" style="width:min(640px,100%);min-height:44px" value="What payment terms do Alder Freight invoices use, and is there a late fee?">
+  <button class="btn btn--ink sm" type="submit">Ask</button>
+  <a class="chip" href="ask.html?scope=all">In: all invoices</a><a class="chip" href="ask.html?mode=bm25" aria-pressed="true">Search: keyword (free)</a><a class="chip" href="ask.html?mode=hybrid">Hybrid + rerank (paid, off)</a>
+</form>
+<div class="grid-main">
+  <section class="panel"><header><h2>Answer</h2></header><div class="answer">
+    <p>All three Alder Freight invoices this quarter ask for payment within 30 days <a class="cite" href="document.html">ALD-5521 p.1</a> <a class="cite" href="document.html">ALD-5498 p.1</a>. A late fee of 1.5% a month applies after the due date <a class="cite" href="document.html">ALD-5498 p.2</a>. The newest invoice does not mention a late fee <a class="cite" href="document.html">ALD-5530 p.1</a>.</p>
+    <p class="sub">Keyword search found 6 passages; 4 were cited. No model wrote this mockup answer; in the app an LLM drafts it from the passages, and a citation check confirms each cited page holds the words.</p>
+  </div></section>
+  <section class="panel"><header><h2>Passages used</h2></header><ul class="sources">
+    <li><b>ALD-5521 p.1</b>, score 12.4<q>Terms: net 30 from invoice date.</q></li>
+    <li><b>ALD-5498 p.1</b>, score 11.9<q>Payment terms: 30 days.</q></li>
+    <li><b>ALD-5498 p.2</b>, score 9.7<q>Overdue balances accrue 1.5% per month.</q></li>
+    <li><b>ALD-5530 p.1</b>, score 8.2<q>Terms: net 30.</q></li>
+  </ul></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding | Folio mockup</title>
+<meta name="description" content="Onboarding">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="onb">
+  <a class="mark" href="landing.html" style="font-weight:600;font-size:var(--text-lg);text-decoration:none">Folio</a>
+  <ol class="stepper"><li>1 Account</li><li aria-current="step">2 Organisation and template</li><li>3 Invite your team</li></ol>
+  <div><h1>Set up your organisation</h1><p style="color:var(--color-muted);margin-top:var(--space-2xs)">Everything your team uploads belongs to this organisation. Other organisations can never see it.</p></div>
+  <form class="form" action="upload.html">
+    <div class="grid2">
+      <div class="field"><label for="org">Organisation name</label><input id="org" value="Harbor &amp; Pine Distribution"></div>
+      <div class="field"><label for="region">Data region</label><select id="region"><option>United States (east)</option><option>European Union</option></select><span class="hint">Where originals and data are stored.</span></div>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0" class="field"><legend style="font-size:var(--text-sm);font-weight:500;margin-bottom:var(--space-xs)">Start from a template</legend>
+      <div class="templates">
+        <label class="stock"><input type="radio" name="t" checked><strong>Invoice</strong><span>14 fields, line items, 6 checks: arithmetic, duplicates, dates, vendor list.</span></label>
+        <label class="stock"><input type="radio" name="t"><strong>Insurance claim</strong><span>A case of claim form, policy, invoices, report, photos. 5 cross-document checks.</span></label>
+        <label class="stock"><input type="radio" name="t"><strong>Start blank</strong><span>Define your own document type and fields.</span></label>
+      </div>
+    </fieldset>
+    <div style="display:flex;gap:var(--space-sm)"><button class="btn btn--ink" type="submit">Continue</button><a class="btn btn--card" href="signup.html">Back</a></div>
+  </form>
+  <p class="note">Sample data: every company, person, document and number on this page is made up.</p>
+</main>
+</body>
+</html>

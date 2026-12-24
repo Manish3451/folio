@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue | Folio mockup</title>
+<meta name="description" content="Review queue">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html" aria-current="page"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Review queue</h1><p>Documents a check stopped. Fix the value, approve, or reject. Every change is saved for evaluations.</p></div><span class="grow"></span></div>
+<div class="filters"><a class="chip" aria-current="true" href="review.html">All 23</a><a class="chip" href="review.html?reason=arithmetic">Arithmetic 7</a><a class="chip" href="review.html?reason=confidence">Low confidence 9</a><a class="chip" href="review.html?reason=unknown">Unknown type 4</a><a class="chip" href="review.html?reason=case">Case mismatch 3</a></div>
+<div class="viewer">
+  <section class="panel"><table class="table">
+    <thead><tr><th>Document</th><th>Why</th><th>Waiting</th></tr></thead>
+    <tbody>
+      <tr style="background:var(--color-paper-2)"><td><a href="review.html">ALD-5521.pdf</a><span class="sub">Alder Freight Co, invoice</span></td><td><span class="tag fail">arithmetic</span></td><td>4 min</td></tr>
+      <tr><td><a href="review.html">scan_0091.jpg</a><span class="sub">Sorrel Cleaning Services</span></td><td><span class="tag fail">low confidence</span></td><td>9 min</td></tr>
+      <tr><td><a href="review.html">letter_from_vendor.pdf</a><span class="sub">type unknown</span></td><td><span class="tag fail">unknown type</span></td><td>1 h</td></tr>
+      <tr><td><a href="case.html">CLM-2026-0418</a><span class="sub">case, 9 documents</span></td><td><span class="tag fail">amounts differ</span></td><td>21 min</td></tr>
+      <tr><td><a href="review.html">QEL-3290.pdf</a><span class="sub">Quillon Electrical</span></td><td><span class="tag fail">missing field</span></td><td>2 h</td></tr>
+    </tbody></table></section>
+  <section class="panel"><header><h2>ALD-5521.pdf</h2><span class="grow"></span><span class="sub">assigned to you</span></header>
+    <div class="body" style="display:grid;gap:var(--space-md)">
+      <div class="reason"><strong>Arithmetic failed.</strong> Subtotal 2,400.00 + tax 192.00 = 2,592.00, but the total read from page 1 is 2,952.00. Either the vendor made a mistake or two digits were swapped.</div>
+      <div class="sheet stock" role="img" aria-label="Sample invoice ALD-5521 from Alder Freight Co, made up">
+  <p class="vname" id="rv-vendor" data-ev="vendor">Alder Freight Co</p>
+  <div class="muted">14 Larchmont Way, Unit 3, Example City</div>
+  <div class="muted">Tax ID <span id="rv-taxid" data-ev="tax id" class="fig">EX-55-0192</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>Invoice</span><span id="rv-number" data-ev="invoice no." class="fig">ALD-5521</span></div>
+  <div class="row"><span>Issued</span><span id="rv-date" data-ev="issue date" class="fig">05 Dec 2026</span></div>
+  <div class="row"><span>Due</span><span class="fig">04 Jan 2027</span></div>
+  <div class="row"><span>Bill to</span><span id="rv-buyer" data-ev="buyer">Harbor &amp; Pine Distribution</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>Linehaul, Example City to Port Town</span><span class="fig">1 x 2,100.00</span><span class="fig" >2,100.00</span></div><div class="row"><span>Fuel surcharge</span><span class="fig">1 x 220.00</span><span class="fig" >220.00</span></div><div class="row"><span>Liftgate</span><span class="fig">1 x 80.00</span><span class="fig" id="rv-l2" data-ev="line 3">80.00</span></div>
+  <div class="row"><span>Subtotal</span><span id="rv-sub" data-ev="subtotal" class="fig">2,400.00</span></div>
+  <div class="row"><span>Tax 8%</span><span id="rv-tax" data-ev="tax" class="fig">192.00</span></div>
+  <div class="row total"><span>Total due (USD)</span><span id="rv-total" data-on data-ev="total" class="fig fail">2,952.00</span></div>
+  <div class="stampline">Pay within 30 days to account ending 4471. SAMPLE DOCUMENT, made up.</div>
+</div>
+      <div class="form">
+        <div class="field bad"><label for="tot">total</label><input id="tot" value="2952.00"><span class="hint">Read from page 1: “Total due (USD) 2,952.00”. Expected 2,592.00 from the other fields.</span></div>
+        <div class="field"><label for="why">Note (optional)</label><input id="why" placeholder="e.g. vendor confirmed 2,592.00 by phone"></div>
+      </div>
+    </div>
+    <div class="decide"><button class="btn btn--ink sm">Correct to 2,592.00 and approve</button><button class="btn btn--card sm">Approve as read</button><button class="btn btn--card sm">Reject, ask vendor</button></div>
+  </section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

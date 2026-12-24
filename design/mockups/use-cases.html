@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases | Folio mockup</title>
+<meta name="description" content="Use cases">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="container nav">
+  <a class="mark" href="landing.html">Folio</a>
+  <nav aria-label="Main" style="display:contents"><a href="product.html">Product</a><a href="use-cases.html" aria-current="page">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="login.html">Log in</a></nav>
+  <a class="btn btn--card sm" href="signup.html">Start free</a>
+</header>
+<main>
+
+<section class="page-head container">
+  <h1>Invoices first, then claims.</h1>
+  <p class="lead">Templates you can edit. Both run the same loop.</p>
+</section>
+<section class="section" id="invoices" style="padding-top:var(--space-xl)"><div class="container split">
+  <div>
+    <h2>Accounts payable</h2>
+    <p class="lead">Vendor, invoice number, dates, line items, tax and total, with these checks:</p>
+    <ul class="ruled">
+      <li><strong>Arithmetic</strong><span>lines add up to the subtotal; subtotal plus tax is the total</span><span class="tag ">blocking</span></li>
+      <li><strong>Duplicates</strong><span>same vendor and number seen before</span><span class="tag ">blocking</span></li>
+      <li><strong>Dates</strong><span>not in the future; due on or after issue</span><span class="tag ">warning</span></li>
+      <li><strong>Vendor</strong><span>on your approved vendor list</span><span class="tag ">blocking</span></li>
+    </ul>
+  </div>
+  <div class="sheet stock" role="img" aria-label="Sample invoice KOS-20431 from Kestrel Office Supply, made up">
+  <p class="vname" id="uc-vendor" data-on data-ev="vendor">Kestrel Office Supply</p>
+  <div class="muted">14 Larchmont Way, Unit 3, Example City</div>
+  <div class="muted">Tax ID <span id="uc-taxid" data-ev="tax id" class="fig">EX-55-0192</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>Invoice</span><span id="uc-number" data-ev="invoice no." class="fig">KOS-20431</span></div>
+  <div class="row"><span>Issued</span><span id="uc-date" data-ev="issue date" class="fig">02 Dec 2026</span></div>
+  <div class="row"><span>Due</span><span class="fig">01 Jan 2027</span></div>
+  <div class="row"><span>Bill to</span><span id="uc-buyer" data-ev="buyer">Harbor &amp; Pine Distribution</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>A4 paper, 80 gsm, box of 5</span><span class="fig">40 x 6.50</span><span class="fig" >260.00</span></div><div class="row"><span>Toner cartridge TK-88</span><span class="fig">6 x 84.00</span><span class="fig" >504.00</span></div><div class="row"><span>Task chair, grey</span><span class="fig">4 x 189.00</span><span class="fig" id="uc-l2" data-ev="line 3">756.00</span></div><div class="row"><span>Delivery</span><span class="fig">1 x 45.00</span><span class="fig" >45.00</span></div>
+  <div class="row"><span>Subtotal</span><span id="uc-sub" data-on data-ev="subtotal" class="fig">1,565.00</span></div>
+  <div class="row"><span>Tax 8%</span><span id="uc-tax" data-ev="tax" class="fig">125.20</span></div>
+  <div class="row total"><span>Total due (USD)</span><span id="uc-total" data-on data-ev="total" class="fig">1,690.20</span></div>
+  <div class="stampline">Pay within 30 days to account ending 4471. SAMPLE DOCUMENT, made up.</div>
+</div>
+</div></section>
+<section class="section desk" id="claims"><div class="container split">
+  <div>
+    <h2>Insurance claims</h2>
+    <p class="lead">A case holds the claim form, the policy, repair invoices, a medical report and photos.</p>
+    <ul class="ruled">
+      <li><strong>Same policy</strong><span>policy number matches across documents</span><span class="tag ">blocking</span></li>
+      <li><strong>In period</strong><span>incident date inside the policy period</span><span class="tag ">blocking</span></li>
+      <li><strong>Amounts</strong><span>claimed amount equals the invoices</span><span class="tag ">blocking</span></li>
+      <li><strong>Coverage</strong><span>answered from the policy text, with the page cited</span><span class="tag ">needs a person</span></li>
+    </ul>
+  </div>
+  <div class="stock flag">
+    <h3>Case CLM-2026-0418</h3>
+    <p>Burst pipe, kitchen. 9 documents. Made up.</p>
+    <ol><li>Policy number HP-88213-B on all documents</li><li>Claimed <span class="fig">6,450.00</span>, invoices add up to <span class="fig">6,980.00</span></li><li>Sent to review: amounts differ</li></ol>
+    <p style="margin-top:var(--space-md)"><a href="case.html">Open the sample case</a></p>
+  </div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="container">
+  <p class="mast">Folio</p>
+  <nav aria-label="Footer"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs and API</a><a href="login.html">Log in</a><a href="index.html">All mockup pages</a></nav>
+  <p class="note">Sample data: every company, person, document and number on this page is made up. Folio is a working name. Mockup, December 2026.</p>
+</div></footer>
+</body>
+</html>

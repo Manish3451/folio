@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluations | Folio mockup</title>
+<meta name="description" content="Evaluations">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html" aria-current="page"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Evaluations</h1><p>Pipelines scored on the same documents and the same answer key.</p></div><span class="grow"></span><button class="btn btn--card sm">Run pipeline A (free)</button><button class="btn btn--ink sm" aria-disabled="true" title="Paid: needs your OK">Run B to D (paid)</button></div>
+<p class="reason" style="border-color:var(--color-ink-2)"><strong>SAMPLE numbers for the mockup.</strong> Nothing has been measured yet. Dataset: invoices-synthetic-150 (SYNTHETIC, 150 invoices, 6 layouts, clean, scanned and photographed, 22 with planted errors). Targets are in docs/PLAN.md section 9.</p>
+<section class="panel"><header><h2>Pipeline comparison</h2><span class="grow"></span><span class="sub">invoices-synthetic-150</span></header>
+<table class="table"><thead><tr><th>Pipeline</th><th>Cost type</th><th class="num">Field accuracy</th><th class="num">Exact match per doc</th><th class="num">JSON valid</th><th class="num">Planted errors caught</th><th class="num">p50 latency</th><th class="num">Cost per doc</th></tr></thead>
+<tbody><tr><td>A. OCR only</td><td><span class="tag ">free</span></td><td class='num'>88.1%</td><td class='num'>61%</td><td class='num'>100%</td><td class='num'>92%</td><td class='num'>9 s</td><td class='num'>$0.000</td></tr><tr><td>B. OCR + LLM</td><td><span class="tag soft">paid</span></td><td class='num'>94.6%</td><td class='num'>79%</td><td class='num'>99.3%</td><td class='num'>96%</td><td class='num'>17 s</td><td class='num'>$0.006</td></tr><tr><td>C. VLM + LLM</td><td><span class="tag soft">paid</span></td><td class='num'>95.2%</td><td class='num'>82%</td><td class='num'>98.7%</td><td class='num'>94%</td><td class='num'>31 s</td><td class='num'>$0.041</td></tr><tr><td class=best>D. OCR + VLM on poor pages + checks</td><td><span class="tag soft">paid</span></td><td class='num'>96.8%</td><td class='num'>86%</td><td class='num'>100%</td><td class='num'>98%</td><td class='num'>15 s</td><td class='num'>$0.009</td></tr></tbody></table></section>
+<div class="grid2">
+  <section class="panel"><header><h2>Field accuracy, pipeline D</h2></header><div class="body hbars">
+    <div><span class="fig">invoice_number</span><span class="bar"><i style="width:99%"></i></span><b>99%</b></div><div><span class="fig">issue_date</span><span class="bar"><i style="width:98%"></i></span><b>98%</b></div><div><span class="fig">vendor_name</span><span class="bar"><i style="width:97%"></i></span><b>97%</b></div><div><span class="fig">total</span><span class="bar"><i style="width:97%"></i></span><b>97%</b></div><div><span class="fig">tax</span><span class="bar"><i style="width:94%"></i></span><b>94%</b></div><div><span class="fig">line_items</span><span class="bar"><i style="width:86%"></i></span><b>86%</b></div><div><span class="fig">vendor_tax_id</span><span class="bar"><i style="width:81%"></i></span><b>81%</b></div><div><span class="fig">due_date</span><span class="bar"><i style="width:79%"></i></span><b>79%</b></div>
+  </div></section>
+  <section class="panel"><header><h2>Search: Recall@K and citations</h2><span class="grow"></span><span class="sub">60 SYNTHETIC questions</span></header>
+    <table class="table"><thead><tr><th>Search</th><th class="num">Recall@1</th><th class="num">Recall@5</th><th class="num">Recall@10</th><th class="num">Citations right</th></tr></thead>
+    <tbody><tr><td>Keyword (BM25), free</td><td class="num">0.58</td><td class="num">0.81</td><td class="num">0.88</td><td class="num">90%</td></tr>
+    <tr><td>Hybrid (BM25 + embeddings)</td><td class="num">0.66</td><td class="num">0.90</td><td class="num">0.95</td><td class="num">93%</td></tr>
+    <tr><td class="best">Hybrid + rerank</td><td class="num">0.79</td><td class="num">0.94</td><td class="num">0.96</td><td class="num">96%</td></tr></tbody></table>
+    <div class="body"><p class="sub">Human corrections recorded: 214 fields from 61 documents, added to the eval set each night.</p></div></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document intelligence with proof | Folio mockup</title>
+<meta name="description" content="Folio reads business documents and proves every value.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="container nav">
+  <a class="mark" href="landing.html">Folio</a>
+  <nav aria-label="Main" style="display:contents"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="login.html">Log in</a></nav>
+  <a class="btn btn--card sm" href="signup.html">Start free</a>
+</header>
+<main>
+
+<section class="desk hero"><div class="container hero-grid">
+  <div>
+    <h1>Every value, with its proof.</h1>
+    <p class="lead">Folio reads invoices and claims, checks each field, and shows its source.</p>
+    <div class="actions"><a class="btn btn--ink" href="signup.html">Start free</a><a class="btn btn--card" href="document.html">See a document</a></div>
+    <p class="note">The invoice on the right is a made-up sample.</p>
+  </div>
+  <div class="scene" aria-label="A sample invoice with a box around each extracted value">
+    <div class="sheet stock" role="img" aria-label="Sample invoice KOS-20431 from Kestrel Office Supply, made up">
+  <p class="vname" id="hero-vendor" data-on data-ev="vendor">Kestrel Office Supply</p>
+  <div class="muted">14 Larchmont Way, Unit 3, Example City</div>
+  <div class="muted">Tax ID <span id="hero-taxid" data-ev="tax id" class="fig">EX-55-0192</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>Invoice</span><span id="hero-number" data-ev="invoice no." class="fig">KOS-20431</span></div>
+  <div class="row"><span>Issued</span><span id="hero-date" data-ev="issue date" class="fig">02 Dec 2026</span></div>
+  <div class="row"><span>Due</span><span class="fig">01 Jan 2027</span></div>
+  <div class="row"><span>Bill to</span><span id="hero-buyer" data-ev="buyer">Harbor &amp; Pine Distribution</span></div>
+  <div class="gap"></div>
+  <div class="row"><span>A4 paper, 80 gsm, box of 5</span><span class="fig">40 x 6.50</span><span class="fig" >260.00</span></div><div class="row"><span>Toner cartridge TK-88</span><span class="fig">6 x 84.00</span><span class="fig" >504.00</span></div><div class="row"><span>Task chair, grey</span><span class="fig">4 x 189.00</span><span class="fig" id="hero-l2" data-on data-ev="line 3">756.00</span></div><div class="row"><span>Delivery</span><span class="fig">1 x 45.00</span><span class="fig" >45.00</span></div>
+  <div class="row"><span>Subtotal</span><span id="hero-sub" data-ev="subtotal" class="fig">1,565.00</span></div>
+  <div class="row"><span>Tax 8%</span><span id="hero-tax" data-ev="tax" class="fig">125.20</span></div>
+  <div class="row total"><span>Total due (USD)</span><span id="hero-total" data-on data-ev="total" class="fig">1,690.20</span></div>
+  <div class="stampline">Pay within 30 days to account ending 4471. SAMPLE DOCUMENT, made up.</div>
+</div>
+    <div class="stock card">
+      <span class="pressed">Verified</span>
+      <p><strong>total</strong></p>
+      <dl><dt>value</dt><dd class="fig">1690.20</dd><dt>page</dt><dd>1, box 0.71 to 0.92</dd><dt>quote</dt><dd>“Total due (USD) 1,690.20”</dd></dl>
+      <p>Subtotal plus tax equals total. The quote is on the page.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container split">
+  <div>
+    <h2>When the numbers disagree, a person decides.</h2>
+    <p class="lead">Folio never guesses. A failed check sends the document to review, with the reason.</p>
+  </div>
+  <div class="stock flag">
+    <h3>Needs review: arithmetic</h3>
+    <p>Invoice ALD-5521 from Alder Freight Co.</p>
+    <ol><li><span class="fig">2,400.00 + 192.00 = 2,592.00</span></li><li>The page says <span class="fig">2,952.00</span></li><li>Sent to the review queue, not to your ledger.</li></ol>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2>Two desks first.</h2>
+  <p class="lead">Start with a template, then edit the fields and rules to fit your work.</p>
+  <div class="desks">
+    <article class="stock"><h3>Invoices</h3><p>Vendor, dates, line items, tax and totals, checked against each other and your vendor list.</p><a href="use-cases.html#invoices">How invoices work</a></article>
+    <article class="stock"><h3>Insurance claims</h3><p>A claim form, the policy, invoices and photos read as one case, with the coverage question answered from the policy.</p><a href="use-cases.html#claims">How claims work</a></article>
+  </div>
+</div></section>
+
+<section class="section board"><div class="container split">
+  <div>
+    <h2>Free by default.</h2>
+    <p class="lead">The local path reads text PDFs and scans with no account and no key. Paid readers are switches you turn on.</p>
+  </div>
+  <ul class="ruled">
+    <li><strong>Plain text</strong><span>PDFs with a text layer</span><span class="tag ">free</span></li>
+    <li><strong>OCR with layout</strong><span>Scans and photos, run locally</span><span class="tag ">free</span></li>
+    <li><strong>Vision model</strong><span>Only the pages OCR reads badly</span><span class="tag ">off until you switch it on</span></li>
+    <li><strong>Embeddings and rerank</strong><span>Better search across documents</span><span class="tag ">off until you switch it on</span></li>
+  </ul>
+</div></section>
+
+<section class="section"><div class="container split">
+  <div>
+    <h2>One call to start.</h2>
+    <p class="lead">Upload returns at once. Poll the document or take a webhook when it is done.</p>
+    <div class="actions" style="margin-top:var(--space-lg)"><a class="btn btn--card" href="docs.html">Read the API</a></div>
+  </div>
+  <div class="stock code"><pre>curl -X POST https://api.folio.example/v1/documents \
+  -H "Authorization: Bearer $FOLIO_KEY" \
+  -H "Idempotency-Key: kos-20431" \
+  -F file=@invoice.pdf
+
+202 Accepted
+{"document_id": "doc_7Hq2", "status": "queued"}</pre></div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="container">
+  <p class="mast">Folio</p>
+  <nav aria-label="Footer"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs and API</a><a href="login.html">Log in</a><a href="index.html">All mockup pages</a></nav>
+  <p class="note">Sample data: every company, person, document and number on this page is made up. Folio is a working name. Mockup, December 2026.</p>
+</div></footer>
+</body>
+</html>

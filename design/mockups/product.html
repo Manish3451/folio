@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | Folio mockup</title>
+<meta name="description" content="Product">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="container nav">
+  <a class="mark" href="landing.html">Folio</a>
+  <nav aria-label="Main" style="display:contents"><a href="product.html" aria-current="page">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="login.html">Log in</a></nav>
+  <a class="btn btn--card sm" href="signup.html">Start free</a>
+</header>
+<main>
+
+<section class="page-head container">
+  <h1>Eight parts, one loop.</h1>
+  <p class="lead">Each document goes through the same steps. Models read; plain code checks.</p>
+</section>
+<section class="container" style="padding-bottom:var(--space-2xl)">
+  <ul class="ruled modules">
+    <li><strong>Ingestion</strong><span>Stores the original, stops duplicates, queues the job. Upload returns in under a second.</span><span class="tag ">async</span></li>
+    <li><strong>OCR and layout</strong><span>Picks plain text, OCR or a vision model for each page, and records why.</span><span class="tag ">per page</span></li>
+    <li><strong>Classification</strong><span>Names the document type, or says unknown instead of guessing.</span><span class="tag ">unknown is allowed</span></li>
+    <li><strong>Extraction</strong><span>Fills your schema as JSON. Every value keeps its page, box and quote.</span><span class="tag ">schema JSON</span></li>
+    <li><strong>Search and evidence</strong><span>Answers questions across documents, citing the pages it used.</span><span class="tag ">hybrid search</span></li>
+    <li><strong>Verification</strong><span>Schema, required fields, arithmetic, quote on the page, cross-document and business rules.</span><span class="tag ">code, not AI</span></li>
+    <li><strong>Human review</strong><span>Doubtful items wait for a person: approve, correct or reject.</span><span class="tag ">queue</span></li>
+    <li><strong>Evaluation</strong><span>Every correction becomes test data; pipelines are scored side by side.</span><span class="tag ">measured</span></li>
+  </ul>
+</section>
+<section class="section desk"><div class="container split">
+  <div><h2>Why page 3 went to the vision model.</h2><p class="lead">The router writes down its reason for each page, so you can see what was spent and why.</p></div>
+  <div class="stock code"><pre class="diagram">page 1  text layer found         ─▶ plain text   free
+page 2  no text layer            ─▶ OCR          free
+        mean confidence 0.91     ─▶ keep OCR
+page 3  no text layer            ─▶ OCR          free
+        mean confidence 0.44     ─▶ vision model (if on)
+        "handwriting or stamp?"     else: review</pre></div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="container">
+  <p class="mast">Folio</p>
+  <nav aria-label="Footer"><a href="product.html">Product</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs and API</a><a href="login.html">Log in</a><a href="index.html">All mockup pages</a></nav>
+  <p class="note">Sample data: every company, person, document and number on this page is made up. Folio is a working name. Mockup, December 2026.</p>
+</div></footer>
+</body>
+</html>

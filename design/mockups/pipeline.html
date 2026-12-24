@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline | Folio mockup</title>
+<meta name="description" content="Pipeline">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell"><aside class="side" aria-label="App"><a class="mark" href="inbox.html">Folio</a><h2>Work</h2><a class="item" href="inbox.html"><span>Documents</span><span class="count">1,284</span></a><a class="item" href="upload.html"><span>Upload</span></a><a class="item" href="pipeline.html" aria-current="page"><span>Pipeline</span><span class="count">12</span></a><a class="item" href="review.html"><span>Review queue</span><span class="count">23</span></a><a class="item" href="case.html"><span>Cases</span><span class="count">41</span></a><a class="item" href="ask.html"><span>Ask</span></a><h2>Configure</h2><a class="item" href="schemas.html"><span>Schemas</span></a><a class="item" href="rules.html"><span>Verification rules</span></a><h2>Measure</h2><a class="item" href="evals.html"><span>Evaluations</span></a><a class="item" href="analytics.html"><span>Analytics</span></a><h2>Admin</h2><a class="item" href="integrations.html"><span>API keys and webhooks</span></a><a class="item" href="settings.html"><span>Settings</span></a><p class="foot">Mockup only. <a href="index.html">All pages</a></p></aside><div class="main"><header class="top">
+  <span class="org">Harbor &amp; Pine Distribution <span>sample org</span></span>
+  <span class="grow"></span>
+  <label class="visually-hidden" for="q">Search documents</label>
+  <input id="q" class="search" placeholder="Search documents, vendors, claim numbers">
+  <span class="avatar" title="Asha Verma (made up)">AV</span>
+</header><main class="content"><div class="head"><div><h1>Pipeline</h1><p>Live view of the work queue. Each document moves left to right; a crash retries from the last saved step.</p></div><span class="grow"></span></div><section class="lanes" aria-label="Pipeline stages"><div class="lane"><header><h2>Queued</h2><span>2</span></header><div class="stock job"><b>MLC-221.pdf</b></div><div class="stock job"><b>scan_0102.jpg</b></div></div><div class="lane"><header><h2>Reading</h2><span>2</span></header><div class="stock job"><b>policy_TR-1192.pdf 12 p</b>page 2 of 3</div><div class="stock job"><b>scan_0101.jpg</b>page 2 of 3</div></div><div class="lane"><header><h2>Classifying</h2><span>1</span></header><div class="stock job"><b>BW-7782.pdf</b></div></div><div class="lane"><header><h2>Extracting</h2><span>3</span></header><div class="stock job"><b>BW-7781.pdf</b></div><div class="stock job"><b>QEL-3303.pdf</b></div><div class="stock job"><b>ALD-5530.pdf</b></div></div><div class="lane"><header><h2>Verifying</h2><span>1</span></header><div class="stock job"><b>KOS-20440.pdf</b></div></div><div class="lane"><header><h2>Finished today</h2><span>243</span></header><div class="stock job"><b>212 done</b></div><div class="stock job"><b>31 to review</b></div></div></section>
+<div class="grid-main">
+  <section class="panel"><header><h2>BW-7781.pdf, step by step</h2><span class="grow"></span><span class="tag ">extracting</span></header>
+    <ul class="steps">
+      <li><span>Stored</span><span class="tag ok">done</span><span>original saved, sha256 9c1e..a7, idempotency key bw-7781</span><span class="t">0.3 s</span></li>
+      <li><span>Page 1</span><span class="tag ">OCR</span><span>no text layer; RapidOCR mean confidence 0.93, tilt 1.8 degrees fixed</span><span class="t">2.1 s</span></li>
+      <li><span>Page 2</span><span class="tag ">OCR</span><span>no text layer; mean confidence 0.88</span><span class="t">1.9 s</span></li>
+      <li><span>Page 3</span><span class="tag ">vision, off</span><span>mean confidence 0.41, 38% low lines: handwriting or stamp? Vision model is off, so page marked low quality</span><span class="t">1.7 s</span></li>
+      <li><span>Classified</span><span class="tag ok">done</span><span>invoice, keyword score 0.94 (above 0.8, no model needed)</span><span class="t">0.1 s</span></li>
+      <li><span>Extracting</span><span class="tag ">running</span><span>label rules filled 11 of 14 fields; 3 left empty, model is off</span><span class="t">…</span></li>
+      <li><span>Verifying</span><span class="tag soft">waiting</span><span>6 checks</span><span class="t"></span></li>
+    </ul>
+  </section>
+  <section class="panel"><header><h2>Today</h2></header><div class="body"><dl class="kv">
+    <dt>Pages read</dt><dd class="fig">1,883</dd><dt>Plain text</dt><dd class="fig">1,212</dd><dt>OCR</dt><dd class="fig">671</dd><dt>Vision model</dt><dd class="fig">0 (paid, switched off)</dd><dt>Retries</dt><dd class="fig">4</dd><dt>Median time</dt><dd class="fig">14 s per document</dd></dl></div></section>
+</div><p class="note">Sample data: every company, person, document and number on this page is made up.</p></main></div></div>
+</body>
+</html>
