@@ -1,4 +1,5 @@
-"""The FastAPI app: /v1 API, OpenAPI docs at /docs, and the built frontend with SPA fallback.
+"""The FastAPI app: /v1 API, OpenAPI docs at /v1/docs, and the built frontend with SPA fallback.
+(/docs belongs to the frontend: it is the public docs page.)
 
     create_app()
       ├─ Platform (settings, storage, dispatcher) + auth adapter, kept on app.state
@@ -124,6 +125,9 @@ def create_app(settings: Settings | None = None, platform: Platform | None = Non
         description="Document intelligence with proof for every value. Auth: `Authorization: Bearer <token or "
         "fol_live_ key>` (dev mode: `X-Dev-User: you@example.com`); pick an org with `X-Org-Id`.",
         lifespan=lifespan,
+        docs_url="/v1/docs",
+        redoc_url=None,
+        openapi_url="/v1/openapi.json",
     )
     app.state.platform = platform
     app.state.auth = make_auth(settings)

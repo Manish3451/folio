@@ -25,7 +25,8 @@ export default function Docs() {
         <h1>The API in one page.</h1>
         <p className="lead">
           JSON over HTTPS, signed in or with an organisation API key: <code>Authorization: Bearer fol_live_…</code>. Errors come
-          back as <code>{`{"detail": "…"}`}</code>.
+          back as <code>{`{"detail": "…"}`}</code>. Every field of every call is in the{" "}
+          <a href="/v1/docs">interactive OpenAPI reference</a>.
         </p>
       </section>
       <section className="container split" style={{ paddingBottom: "var(--space-3xl)" }}>

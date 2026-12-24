@@ -45,7 +45,7 @@ def duplicate(c: CheckInput) -> list[Outcome]:
     shown = " + ".join(str(_value(c, k)) for k in keys)
     if earlier:
         return [Outcome("fail", f"{shown} was already received as document {earlier}.", list(keys))]
-    return [Outcome("pass", f"{shown} has not been seen before.")]
+    return [Outcome("pass", f"{shown} has not been seen before.", list(keys))]
 
 
 @register(
@@ -69,7 +69,7 @@ def not_future(c: CheckInput) -> list[Outcome]:
     if value > latest:
         days = (value - c.ctx.today).days
         return [Outcome("fail", f"The {label(path)} {nice_date(value)} is {days} days in the future.", [path])]
-    return [Outcome("pass", f"The {label(path)} {nice_date(value)} is not in the future.")]
+    return [Outcome("pass", f"The {label(path)} {nice_date(value)} is not in the future.", [path])]
 
 
 @register(
@@ -98,7 +98,13 @@ def date_order(c: CheckInput) -> list[Outcome]:
                 [second_path],
             )
         ]
-    return [Outcome("pass", f"The {label(second_path)} {nice_date(second)} is on or after {nice_date(first)}.")]
+    return [
+        Outcome(
+            "pass",
+            f"The {label(second_path)} {nice_date(second)} is on or after {nice_date(first)}.",
+            [first_path, second_path],
+        )
+    ]
 
 
 def normalise_company(name: str) -> str:
@@ -135,7 +141,7 @@ def approved_vendor(c: CheckInput) -> list[Outcome]:
         return [Outcome("warn", f"Could not check: {label(path)} not read.")]
     match = next((v for v in vendors if same_company(str(name), v)), None)
     if match:
-        return [Outcome("pass", f"{name} is on the approved list (as {match}).")]
+        return [Outcome("pass", f"{name} is on the approved list (as {match}).", [path])]
     return [Outcome("fail", f"{name} is not on the approved list of {len(vendors)} vendors.", [path])]
 
 
@@ -165,7 +171,7 @@ def in_range(c: CheckInput) -> list[Outcome]:
         return [
             Outcome("fail", f"The {label(path)} {where} is {money(value)}, below the minimum {money(low)}.", [path])
         ]
-    return [Outcome("pass", f"The {label(path)} {money(value)} is within limits.")]
+    return [Outcome("pass", f"The {label(path)} {money(value)} is within limits.", [path])]
 
 
 @register(
@@ -193,7 +199,7 @@ def pattern(c: CheckInput) -> list[Outcome]:
     except re.error as e:
         return [Outcome("warn", f"Could not check: the pattern {expr!r} is not valid ({e}).")]
     if regex.fullmatch(str(value).strip()):
-        return [Outcome("pass", f"The {label(path)} {value} matches {expr}.")]
+        return [Outcome("pass", f"The {label(path)} {value} matches {expr}.", [path])]
     return [Outcome("fail", f"The {label(path)} {value} does not match {expr}.", [path])]
 
 
@@ -224,5 +230,5 @@ def field_equals(c: CheckInput) -> list[Outcome]:
     if is_missing(value):
         return [Outcome("warn", f"Could not check: {label(path)} not read.")]
     if _equal(value, wanted):
-        return [Outcome("pass", f"The {label(path)} is {value}.")]
+        return [Outcome("pass", f"The {label(path)} is {value}.", [path])]
     return [Outcome("fail", f"The {label(path)} is {value}, expected {wanted}.", [path], wanted)]

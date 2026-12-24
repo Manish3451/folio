@@ -60,7 +60,8 @@ def evidence_quote(c: CheckInput) -> list[Outcome]:
         return [Outcome("warn", "No extracted values to check.")]
     problems = [(f.path, p) for f in checked if (p := _problem(c, f))]
     if not problems:
-        return [Outcome("pass", f"All {len(checked)} values are on their pages and hold their quotes.")]
+        paths = [f.path for f in checked]
+        return [Outcome("pass", f"All {len(checked)} values are on their pages and hold their quotes.", paths)]
     shown = "; ".join(f"{path}: {why}" for path, why in problems[:3])
     more = f" (and {len(problems) - 3} more)" if len(problems) > 3 else ""
     return [

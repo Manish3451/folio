@@ -90,7 +90,8 @@ def line_items_sum(c: CheckInput) -> list[Outcome]:
         )
     if problems:
         return problems
-    return [Outcome("pass", f"{len(rows)} lines add up to the {label(total_field)} {money(total)}.")]
+    paths = [f"{table}[{i}].{amount_col}" for i in range(len(rows))] + [total_field]
+    return [Outcome("pass", f"{len(rows)} lines add up to the {label(total_field)} {money(total)}.", paths)]
 
 
 @register(
@@ -120,7 +121,7 @@ def sum_fields(c: CheckInput) -> list[Outcome]:
     written = " + ".join(f"{label(p)} {money(v)}" for p, v in values.items() if v is not None)
     written = written[0].upper() + written[1:]
     if abs(computed - total) <= tolerance:
-        return [Outcome("pass", f"{written} = {money(computed)}, the {label(total_field)}.")]
+        return [Outcome("pass", f"{written} = {money(computed)}, the {label(total_field)}.", [*parts, total_field])]
     where = read_from(c.extraction, total_field)
     return [
         Outcome(
