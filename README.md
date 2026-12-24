@@ -1,19 +1,21 @@
-# Project name
+# Folio (working name)
 
-**Problem:** (one sentence: who has what problem)
-**What it does:** (one sentence)
-**Demo:** (link once deployed)
+**Problem:** back-office teams retype values from invoices and insurance claims, and cannot tell which AI-extracted values to trust.
+**What it does:** reads PDFs and images, extracts schema JSON with proof (page, box, quote) for every value, checks it with plain code, and sends anything doubtful to a person.
+**Status:** Milestone 0, plan and clickable mockups only. Nothing is built or deployed. All data shown is SAMPLE data, made up.
 
 ## How it works
-(simple diagram: frontend → backend → AI → result)
+```
+ upload ─▶ store + queue ─▶ read each page ─▶ classify ─▶ extract ─▶ verify ─▶ done
+ (202 at once)              text / OCR / VLM   (or unknown)  JSON +    code       │
+                                                             evidence   checks    └─▶ review ─▶ corrections ─▶ evals
+```
+Full plan: [docs/PLAN.md](docs/PLAN.md). Scope: [SCOPE.md](SCOPE.md).
 
-## Run it locally
-```
-cp .env.example .env   # then put your keys in .env (never commit it)
-```
+## Mockups
+Open `design/mockups/index.html` in a browser (no server needed). Rebuild with `python3 design/mockups/build.py`. Screenshots are in `design/mockups/shots/`.
+
+![Document viewer](design/mockups/shots/document.png)
 
 ## Results
-Eval score: x / 10 (see EVAL.md)
-
-## What broke and what I learned
--
+None yet. Eval plan: [docs/PLAN.md](docs/PLAN.md) section 9 and [EVAL.md](EVAL.md).
