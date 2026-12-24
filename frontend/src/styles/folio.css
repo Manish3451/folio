@@ -87,3 +87,16 @@ select.cell-input { padding-right: var(--space-2xs); }
 .errors { margin: 0; padding-left: var(--space-lg); color: var(--color-error); font-size: var(--text-sm); }
 .muted { color: var(--color-muted); }
 .empty-val { color: var(--color-muted); font-style: italic; font-family: var(--font-body); }
+
+/* schema field editor: give each input room; the panel scrolls sideways on narrow screens */
+.schema-table td { padding-block: var(--space-xs); }
+.schema-table td:nth-child(1) .cell-input { min-width: 11rem; }
+.schema-table td:nth-child(2) .cell-input { min-width: 6.5rem; }
+.schema-table td:nth-child(4) .cell-input { min-width: 14rem; }
+.schema-table td:nth-child(5) .cell-input { min-width: 10rem; }
+
+/* share bars: the label column flexes so bars stay readable in a narrow side panel */
+.hbars div { grid-template-columns: minmax(7rem, 1fr) minmax(4rem, 1.3fr) 48px; }
+
+/* sidebar: keep a little air between a label and its count when the sidebar wraps on tablets */
+.side a.item { gap: var(--space-xs); }

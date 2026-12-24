@@ -18,6 +18,21 @@ import { rejectReason, uploadKey } from "../../lib/idempotency";
 import { useTitle } from "../../lib/useTitle";
 import { caseTone } from "./Cases";
 
+interface FactSource {
+  document_id: string;
+  filename: string;
+  page?: number | null;
+}
+
+/** CaseDetail.facts values arrive as {value, sources: [...]}; anything else is shown as a plain value. */
+function asFact(v: unknown): { value: unknown; sources: FactSource[] } {
+  if (v && typeof v === "object" && "value" in v) {
+    const o = v as { value: unknown; sources?: FactSource[] };
+    return { value: o.value, sources: Array.isArray(o.sources) ? o.sources : [] };
+  }
+  return { value: v, sources: [] };
+}
+
 export default function CaseView() {
   const { id } = useParams();
   const { can } = useCurrent();
@@ -212,12 +227,30 @@ export default function CaseView() {
             <Panel title="Key facts">
               <div className="body">
                 <dl className="kv">
-                  {facts.map(([k, v]) => (
-                    <div key={k} style={{ display: "contents" }}>
-                      <dt>{humanize(k, true)}</dt>
-                      <dd className="fig">{formatValue(v) || "–"}</dd>
-                    </div>
-                  ))}
+                  {facts.map(([k, v]) => {
+                    const f = asFact(v);
+                    return (
+                      <div key={k} style={{ display: "contents" }}>
+                        <dt>{humanize(k, true)}</dt>
+                        <dd>
+                          <span className="fig">{formatValue(f.value) || "not found"}</span>
+                          {f.sources.length ? (
+                            <span className="sub">
+                              {f.sources.map((src, i) => (
+                                <span key={`${src.document_id}-${i}`}>
+                                  {i ? ", " : ""}
+                                  <Link to={`/app/documents/${src.document_id}${src.page ? `?page=${src.page}` : ""}`}>
+                                    {src.filename}
+                                    {src.page ? ` p.${src.page}` : ""}
+                                  </Link>
+                                </span>
+                              ))}
+                            </span>
+                          ) : null}
+                        </dd>
+                      </div>
+                    );
+                  })}
                 </dl>
               </div>
             </Panel>

@@ -272,36 +272,35 @@ function Providers() {
         <ErrorState error={providers.error} onRetry={() => void providers.refetch()} />
       </section>
     );
-  const free = providers.data.filter((p) => !p.paid);
-  const paid = providers.data.filter((p) => p.paid);
+  // Free readers that are set up and have no switch are listed together, as in the mockup; every other
+  // provider gets its own row with its switch or the reason it cannot be used.
+  const always = providers.data.filter((p) => !p.paid && p.configured && !SWITCH[p.key]);
+  const rest = providers.data.filter((p) => !always.includes(p));
 
   return (
     <Panel title="Providers" right={<span className="sub">all paid ones off by default</span>}>
       <table className="table">
         <tbody>
-          {free.length ? (
+          {always.length ? (
             <tr>
-              <td>
-                {free.map((p) => p.name).join(", ")}
-                <span className="sub">{free.filter((p) => !p.configured).map((p) => `${p.name}: ${p.note || "not installed on the server"}`).join("; ")}</span>
-              </td>
+              <td>{always.map((p) => p.name).join(", ")}</td>
               <td>
                 <Tag tone="ok">free, always on</Tag>
               </td>
             </tr>
           ) : null}
-          {paid.map((p) => {
+          {rest.map((p) => {
             const field = SWITCH[p.key];
             return (
               <tr key={p.key}>
                 <td>
-                  {p.name}
+                  {p.name} {p.paid ? <Tag tone="soft">paid</Tag> : <Tag>free</Tag>}
                   {p.note ? <span className="sub">{p.note}</span> : null}
                 </td>
                 <td>
                   {!p.configured ? (
-                    <Tag tone="soft" title="The server has no key for this provider">
-                      needs a key
+                    <Tag tone="soft" title={p.paid ? "The server has no key for this provider" : "Not set up on this server"}>
+                      {p.paid ? "needs a key" : "not set up"}
                     </Tag>
                   ) : field ? (
                     <label style={{ display: "inline-flex", gap: "var(--space-xs)", alignItems: "center", fontSize: "var(--text-sm)" }}>

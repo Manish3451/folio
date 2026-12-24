@@ -113,6 +113,11 @@ export function formatValue(v: unknown): string {
   return JSON.stringify(v);
 }
 
+/** plural(1, "field") -> "1 field", plural(3, "field") -> "3 fields". */
+export function plural(n: number, word: string, many = `${word}s`): string {
+  return `${formatCount(n)} ${n === 1 ? word : many}`;
+}
+
 /** "needs_review" -> "needs review", "claim_form" -> "Claim form". */
 export function humanize(s: string, capital = false): string {
   const t = s.replace(/[_.]/g, " ");

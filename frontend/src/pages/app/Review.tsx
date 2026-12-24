@@ -19,6 +19,12 @@ import { correctionRows, parseCorrection } from "../../lib/corrections";
 import { formatCount, humanize, waitingFor } from "../../lib/format";
 import { useTitle } from "../../lib/useTitle";
 
+/** What to tell the reviewer when no check failed: the item came from classification, a page, or a person. */
+const NO_CHECK_TEXT: Partial<Record<string, string>> = {
+  "unknown type": "Folio could not match this document to any of your document types, so no fields were pulled out. Approve to keep it as unknown, or reject it.",
+  "low quality page": "A page was read badly and no better reader is switched on. Look at the page before trusting it.",
+};
+
 function Detail({ item, onDone }: { item: ReviewItemDetail; onDone: () => void }) {
   const { me, can } = useCurrent();
   const notify = useToast();
@@ -80,7 +86,7 @@ function Detail({ item, onDone }: { item: ReviewItemDetail; onDone: () => void }
         ) : (
           <div className="reason" style={{ borderColor: "var(--color-ink-2)" }}>
             <strong>{item.reasons.length ? item.reasons.map((r) => humanize(r, true)).join(", ") : "Sent to review by a person"}.</strong>{" "}
-            {item.note || item.subtitle}
+            {item.note || item.reasons.map((r) => NO_CHECK_TEXT[r]).find(Boolean) || item.subtitle}
           </div>
         )}
         {doc && doc.pages.length ? (

@@ -4,7 +4,7 @@
  */
 import { Link } from "react-router";
 import type { Answer, Hit } from "../api/types";
-import { formatMoney } from "../lib/format";
+import { formatMoney, plural } from "../lib/format";
 
 function shortName(filename: string): string {
   return filename.replace(/\.[^.]+$/, "");
@@ -43,8 +43,8 @@ export function AnswerView({ answer }: { answer: Answer }) {
       </p>
       <p className="sub">
         {answer.method === "extractive"
-          ? `Quoted from the best passages, no model wrote it (free). ${answer.passages.length} passages found, ${cited.size} pages cited.`
-          : `Drafted by a model from ${answer.passages.length} passages, ${cited.size} pages cited, cost ${formatMoney(answer.cost_usd, { precise: true })}.`}{" "}
+          ? `Quoted from the best passages, no model wrote it (free). ${plural(answer.passages.length, "passage")} found, ${plural(cited.size, "page")} cited.`
+          : `Drafted by a model from ${plural(answer.passages.length, "passage")}, ${plural(cited.size, "page")} cited, cost ${formatMoney(answer.cost_usd, { precise: true })}.`}{" "}
         Search: {answer.mode.replace("_", " + ")}. A citation marked ? did not pass the quote check.
       </p>
     </div>

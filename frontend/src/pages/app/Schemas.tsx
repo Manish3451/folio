@@ -74,7 +74,7 @@ function FieldRows({
 }) {
   const [openTable, setOpenTable] = useState<string | null>(null);
   return (
-    <table className="table">
+    <table className="table schema-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -182,10 +182,13 @@ function NewTypeDialog({ open, onClose }: { open: boolean; onClose: () => void }
   const nav = useNavigate();
   const [docType, setDocType] = useState("");
   const [title, setTitle] = useState("");
+  const [first, setFirst] = useState("");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    const definition: DocSchema = { doc_type: docType.trim(), title: title.trim(), version: 1, description: "", keywords: [], fields: [] };
+    // The server refuses a schema with no fields, so a new type starts with the one value it is for.
+    const field: FieldSpec = { ...blankField([]), name: first.trim(), required: true };
+    const definition: DocSchema = { doc_type: docType.trim(), title: title.trim(), version: 1, description: "", keywords: [], fields: [field] };
     const out = await create.mutateAsync({ definition });
     onClose();
     nav(`/app/schemas/${out.doc_type}`);
@@ -198,8 +201,11 @@ function NewTypeDialog({ open, onClose }: { open: boolean; onClose: () => void }
         <Field label="Type name" hint="lower case and _, e.g. purchase_order. Documents are classified into it.">
           <input value={docType} pattern="[a-z][a-z0-9_]*" required onChange={(e) => setDocType(e.target.value)} />
         </Field>
-        <Field label="Title" error={err}>
+        <Field label="Title">
           <input value={title} required onChange={(e) => setTitle(e.target.value)} placeholder="Purchase order" />
+        </Field>
+        <Field label="First field" hint="The main value to pull out, e.g. po_number. Add the rest in the editor." error={err}>
+          <input value={first} pattern="[a-z][a-z0-9_]*" required onChange={(e) => setFirst(e.target.value)} />
         </Field>
         <div style={{ display: "flex", gap: "var(--space-sm)", justifyContent: "flex-end" }}>
           <Button onClick={onClose}>Cancel</Button>
@@ -302,22 +308,28 @@ function Editor({ docType, readOnly }: { docType: string; readOnly: boolean }) {
           </ul>
         </div>
       ) : null}
-      <div className="grid-main">
-        <div style={{ display: "grid", gap: "var(--space-lg)" }}>
+      <div style={{ display: "grid", gap: "var(--space-lg)" }}>
+        <div className="grid-main">
           <Panel title="About this type">
-            <div className="body grid2">
+            <div className="body form">
               <Field label="Title">
                 <input value={draft.title} readOnly={locked} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
               </Field>
               <Field label="Keywords, for the free classifier" hint="comma separated">
                 <ListInput value={draft.keywords} readOnly={locked} onChange={(keywords) => setDraft({ ...draft, keywords })} />
               </Field>
-              <Field label="Description, told to the model" className="col-span-2">
+              <Field label="Description, told to the model">
                 <input value={draft.description} readOnly={locked} onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
               </Field>
             </div>
           </Panel>
-          <Panel
+          <Panel title="As JSON Schema" right={<span className="sub">{dirty ? `from v${s.version}; save to update` : `v${s.version}, built by the server`}</span>}>
+            <pre className="editor" style={{ maxHeight: 320, overflow: "auto" }}>
+              {JSON.stringify(s.json_schema, null, 2)}
+            </pre>
+          </Panel>
+        </div>
+        <Panel
             title="Fields"
             right={
               locked ? (
@@ -333,10 +345,6 @@ function Editor({ docType, readOnly }: { docType: string; readOnly: boolean }) {
               <EmptyState title="No fields yet">{locked ? "This version has no fields." : "Add the first value to pull out of this document type."}</EmptyState>
             )}
           </Panel>
-        </div>
-        <Panel title="As JSON Schema" right={<span className="sub">{dirty ? `from v${s.version}; save to update` : `v${s.version}, built by the server`}</span>}>
-          <pre className="editor">{JSON.stringify(s.json_schema, null, 2)}</pre>
-        </Panel>
       </div>
     </>
   );

@@ -11,7 +11,7 @@ import type { EvalMetrics, EvalPipeline, EvalRunOut } from "../../api/types";
 import { useCurrent } from "../../auth/current";
 import { useToast } from "../../components/toast-context";
 import { Button, EmptyState, ErrorState, HBar, LoadingRows, PageHead, Panel, Tag } from "../../components/ui";
-import { formatCount, formatMoney, formatPercent, formatScore, formatSeconds, relativeTime } from "../../lib/format";
+import { formatCount, formatMoney, formatPercent, formatScore, formatSeconds, plural, relativeTime } from "../../lib/format";
 import { useTitle } from "../../lib/useTitle";
 
 const PIPELINES: Record<string, { label: string; paid: boolean }> = {
@@ -90,10 +90,10 @@ export default function Evals() {
                 Run pipeline A (free)
               </Button>
               <Button busy={run.isPending} disabled={busy} onClick={() => start("E-keyword", "questions-synthetic")}>
-                Run keyword search eval (free)
+                Run search eval (free)
               </Button>
-              <Button variant="ink" aria-disabled="true" disabled title="Paid: needs your OK">
-                Run B to D (paid, needs your OK)
+              <Button variant="ink" aria-disabled="true" disabled title="Paid: needs your OK before it can run">
+                Run B to D (paid)
               </Button>
             </>
           ) : null
@@ -233,7 +233,7 @@ export default function Evals() {
               <div className="body">
                 <p className="sub">
                   {corrections.data
-                    ? `Human corrections recorded: ${formatCount(corrections.data.fields)} fields from ${formatCount(corrections.data.documents)} documents. Each one is a real answer-key entry for future runs.`
+                    ? `Human corrections recorded: ${plural(corrections.data.fields, "field")} from ${plural(corrections.data.documents, "document")}. Each one is a real answer-key entry for future runs.`
                     : "Human corrections from the review queue become eval data."}
                 </p>
               </div>
