@@ -1,0 +1,45 @@
+/* Shared stationery, from design/mockups/parts.css: paper stock, letterpress buttons, status tags, CSS-built sheets. */
+
+/* paper objects, one light from the left */
+.stock { background-color: var(--color-cotton); background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-stock); border-radius: var(--radius-stock); }
+.desk { background-color: var(--color-desk); background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk); }
+.fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+
+/* letterpress controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-weight: 500; text-decoration: none; cursor: pointer; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.btn--card { background-color: var(--color-cotton); background-image: var(--tex-cotton); color: var(--color-print); text-shadow: 0.5px 0.75px 0 var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
+.btn--ink { background: var(--color-board); color: var(--color-board-type); text-shadow: 0 -0.75px 0 var(--color-ink); box-shadow: var(--cast-stock); }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+.btn:active { transform: translateY(1px); box-shadow: var(--edge-stock); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn.sm { min-height: 36px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+a:hover { text-decoration-color: var(--color-accent-2); }
+
+/* status: an ink outline; coral only for the one settled state */
+.tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border: 1px solid var(--color-ink-2); border-radius: var(--radius-input); font-size: var(--text-xs); font-weight: 500; color: var(--color-ink-2); white-space: nowrap; }
+.tag.fail { border-color: var(--color-error); color: var(--color-error); }
+.tag.ok { border-color: var(--color-success); color: var(--color-success); }
+.tag.soft { border-color: var(--color-rule-2); color: var(--color-muted); }
+.pressed { display: inline-block; font-weight: 600; color: var(--color-paid); transform: rotate(-4deg); text-shadow: 0.6px 0.8px 0 oklch(var(--shade) / 0.35), -0.4px -0.4px 0 oklch(var(--lit) / 0.7); letter-spacing: -0.01em; }
+
+/* the made-up-data notice on every page */
+.note { font-size: var(--text-xs); color: var(--color-muted); border-left: 2px solid var(--color-rule-2); padding-left: var(--space-xs); }
+
+/* a document page built in CSS, with evidence boxes */
+.sheet { position: relative; aspect-ratio: 8.5 / 11; padding: 7% 8%; font-size: 11px; line-height: 1.45; }
+.sheet .vname { margin: 0 0 var(--space-2xs); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.sheet .row { display: flex; justify-content: space-between; gap: var(--space-xs); border-bottom: 1px solid var(--color-rule); padding: var(--space-2xs) 0; }
+.sheet .row.total { border-bottom: 0; border-top: 1.5px solid var(--color-print); font-weight: 600; margin-top: var(--space-3xs); }
+.sheet .muted { color: var(--color-muted); }
+.sheet .gap { height: 14px; }
+.sheet [data-ev] { position: relative; border-radius: 2px; outline: 1.5px solid var(--color-ink-2); outline-offset: 2px; background: color-mix(in oklab, var(--color-paper-3) 45%, transparent); }
+.sheet [data-ev].fail { outline-color: var(--color-error); outline-style: dashed; }
+.sheet [data-ev].on, .sheet [data-ev][data-on] { outline-width: 2.5px; outline-color: var(--color-ink); }
+.sheet [data-ev][data-on]::after, .sheet [data-ev].on::after { content: attr(data-ev); position: absolute; top: -17px; left: -3px; font-size: 9.5px; font-weight: 500; line-height: 14px; background: var(--color-ink); color: var(--color-board-type); padding: 0 var(--space-2xs); border-radius: 2px; white-space: nowrap; z-index: 2; }
+.sheet [data-ev].fail::after { background: var(--color-error); }
+.sheet .right { text-align: right; }
+.sheet .stampline { margin-top: var(--space-md); font-size: 10px; color: var(--color-muted); }
+
+pre, code { font-family: var(--font-outlier); }
+pre { margin: 0; overflow-x: auto; font-size: var(--text-sm); line-height: 1.6; }
