@@ -87,17 +87,17 @@ class Processed:
 
 def make_tools(pipeline: str, settings: Settings) -> Tools:
     """Adapters for pipeline A (free) or B-D (paid, refused unless switched on in settings)."""
-    from app.providers.factory import make_llm, make_ocr, make_vlm
-
     if pipeline not in EXTRACT_PIPELINE:
         raise ValueError(f"pipeline {pipeline!r} is not an extraction pipeline (A, B, C or D)")
-    if pipeline == "A":
-        return Tools(ocr=make_ocr(settings), meter=CostMeter(0.0))
-    if not settings.paid_llm_on or (pipeline in ("C", "D") and not settings.paid_vlm_on):
+    if pipeline != "A" and (not settings.paid_llm_on or (pipeline in ("C", "D") and not settings.paid_vlm_on)):
         raise PaidPipelineDisabled(
             f"Pipeline {pipeline} calls paid models. It is off: set LLM_PROVIDER, LLM_API_KEY and "
             "LLM_MAX_COST_USD > 0 (and VLM_PROVIDER for C and D), and only with the owner's OK."
         )
+    from app.providers.factory import make_llm, make_ocr, make_vlm
+
+    if pipeline == "A":
+        return Tools(ocr=make_ocr(settings), meter=CostMeter(0.0))
     meter = CostMeter(settings.llm_max_cost_usd)
     org = {"llm_enabled": True, "vlm_enabled": pipeline in ("C", "D")}
     return Tools(

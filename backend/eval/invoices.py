@@ -135,7 +135,8 @@ def _items(rng: random.Random, names: tuple[str, ...]) -> list[dict[str, Any]]:
 def swap_digits(value: float, rng: random.Random) -> float:
     """Swap two neighbouring, different digits of an amount: the classic typing slip (2592.00 -> 2952.00)."""
     digits = list(f"{value:.2f}".replace(".", ""))
-    spots = [i for i in range(len(digits) - 1) if digits[i] != digits[i + 1]]
+    # never move a 0 to the front: "100.10" -> "010.10" would silently become a shorter number
+    spots = [i for i in range(len(digits) - 1) if digits[i] != digits[i + 1] and not (i == 0 and digits[1] == "0")]
     i = rng.choice(spots)
     digits[i], digits[i + 1] = digits[i + 1], digits[i]
     return int("".join(digits)) / 100
