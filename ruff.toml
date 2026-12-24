@@ -1,0 +1,3 @@
+# Root files (modal_app.py) use the backend lint rules; "app" is first-party code from backend/.
+extend = "backend/pyproject.toml"
+src = ["backend"]

@@ -1,0 +1,55 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      # The same image as local development: Postgres 16 with pgvector. Tests migrate it themselves.
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: folio, POSTGRES_PASSWORD: folio, POSTGRES_DB: folio_test }
+        ports: ["55433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U folio" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # No secrets here on purpose: every test must pass without keys (paid providers stay off).
+      TEST_DATABASE_URL: postgresql+psycopg://folio:folio@127.0.0.1:55433/folio_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install uv==0.12.22
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: no secrets or private files committed
+        run: uv run python scripts/check_secrets.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the image (no push)
+        run: docker build -t folio:ci .
