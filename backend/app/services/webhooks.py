@@ -161,23 +161,27 @@ def attempt(session: Session, platform: Platform, delivery: WebhookDelivery, hoo
     return ok
 
 
-def deliver(session: Session, platform: Platform, org_id: uuid.UUID, delivery_id: uuid.UUID, final: bool) -> None:
-    """The webhook job. Raises DeliveryFailed so the worker retries; on the last attempt marks it failed."""
+def deliver(session: Session, platform: Platform, org_id: uuid.UUID, delivery_id: uuid.UUID, final: bool) -> str | None:
+    """The webhook job body. Returns None when finished (sent, or given up), else the error to retry on.
+
+    It returns instead of raising so the attempt (count, response code) is saved when the session commits;
+    the worker raises DeliveryFailed afterwards to schedule the retry.
+    """
     repo = WebhookRepository(session, org_id)
     delivery = repo.delivery(delivery_id)
     if delivery is None or delivery.status == "ok":
-        return
+        return None
     hook = repo.get(delivery.webhook_id)
     if hook is None or not hook.enabled:
         delivery.status = "failed"
         delivery.error = "webhook was removed or switched off"
-        return
+        return None
     if attempt(session, platform, delivery, hook):
-        return
+        return None
     if final:
         delivery.status = "failed"
-        return
-    raise DeliveryFailed(delivery.error or "delivery failed")
+        return None
+    return delivery.error or "delivery failed"
 
 
 def send_test(session: Session, ctx: OrgContext, platform: Platform, webhook_id: uuid.UUID) -> api.WebhookDeliveryOut:

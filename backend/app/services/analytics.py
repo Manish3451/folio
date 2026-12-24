@@ -9,6 +9,7 @@ Every number is computed from stored rows (documents, pages, review items, jobs)
 
 from __future__ import annotations
 
+import math
 import statistics
 import uuid
 from collections import Counter, defaultdict
@@ -40,7 +41,7 @@ def _percentile(values: list[float], q: float) -> float | None:
     if not values:
         return None
     ordered = sorted(values)
-    rank = max(0, min(len(ordered) - 1, round(q * len(ordered) + 0.5) - 1))
+    rank = max(0, min(len(ordered) - 1, math.ceil(q * len(ordered)) - 1))
     return round(ordered[rank], 2)
 
 

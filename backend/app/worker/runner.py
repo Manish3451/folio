@@ -48,7 +48,9 @@ def _work(platform: Platform, job: ClaimedJob, final: bool) -> None:
         run_document(platform, job.org_id, job.document_id, job.payload)
     elif job.kind == "webhook":
         with org_session(job.org_id) as s:
-            webhooks.deliver(s, platform, job.org_id, uuid.UUID(str(job.payload["delivery_id"])), final)
+            retry = webhooks.deliver(s, platform, job.org_id, uuid.UUID(str(job.payload["delivery_id"])), final)
+        if retry:
+            raise webhooks.DeliveryFailed(retry)
     elif job.kind == "eval":
         with org_session(job.org_id) as s:
             evals.run_job(s, job.org_id, job.payload)
@@ -69,6 +71,9 @@ def execute(platform: Platform, job: ClaimedJob) -> None:
             _work(platform, job, final)
         except PermanentFailure as e:
             error, permanent = str(e), True
+        except webhooks.DeliveryFailed as e:  # expected when a receiver is down: no traceback needed
+            log.info("webhook job %s attempt %s: %s", job.id, job.attempts, e)
+            error = str(e)
         except Exception as e:  # any other error is retried; the job row keeps the reason
             log.warning("job %s (%s) attempt %s failed:\n%s", job.id, job.kind, job.attempts, traceback.format_exc())
             error = _readable(e)

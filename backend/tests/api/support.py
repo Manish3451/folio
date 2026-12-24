@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -35,8 +36,10 @@ class RecordingDispatcher:
 
 @pytest.fixture()
 def platform(clean_db: str, tmp_path: Path) -> Platform:
-    settings = get_settings().model_copy(update={"storage_dir": tmp_path, "worker_mode": "off"})
-    storage = LocalDiskStorage(tmp_path, settings.signing_secret, settings.public_url)
+    settings = get_settings().model_copy(
+        update={"storage_dir": tmp_path / "files", "worker_mode": "off", "static_dir": tmp_path / "static"}
+    )
+    storage = LocalDiskStorage(tmp_path / "files", settings.signing_secret, settings.public_url)
     return Platform(settings=settings, storage=storage, dispatcher=RecordingDispatcher())
 
 
@@ -71,6 +74,7 @@ def invoice_pdf(
 ) -> bytes:
     """A one-page SYNTHETIC text invoice. subtotal 2,400.00 + tax 192.00 = 2,592.00 unless `total` says otherwise."""
     pdf = FPDF()
+    pdf.set_creation_date(datetime(2026, 12, 2, tzinfo=UTC))  # same inputs -> same bytes (sha256 tests)
     pdf.add_page()
     pdf.set_font("Helvetica", size=11)
 
