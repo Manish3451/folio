@@ -359,8 +359,8 @@ MEDICAL_REPORT = DocSchema(
         ),
         _f(
             "provider_name",
-            description="Clinic, hospital or doctor that wrote the report",
-            labels=["provider", "provider name", "clinic", "hospital", "physician", "attending physician", "doctor"],
+            description="Clinic or hospital that wrote the report (its letterhead), not the individual doctor",
+            labels=["provider", "provider name", "clinic", "hospital", "facility"],
             letterhead=True,
         ),  # fmt: skip
         _f("diagnosis", description="What the clinician found", labels=["diagnosis", "findings", "assessment"]),

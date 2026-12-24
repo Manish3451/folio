@@ -270,7 +270,9 @@ def supports(spec: FieldSpec, value: Any, quote: str) -> str | None:
             return None
         return f"{value} does not appear in the quote"
     if kind == "boolean":
-        return None if to_boolean(quote) is not None or not value else "no yes/no mark in the quote"
+        marks = _TRUE if value else _FALSE
+        words = set(re.findall(r"\[[x ]\]|[^\s:;,.]+", norm(quote)))
+        return None if words & marks else f"no {'yes' if value else 'no'} mark in the quote"
     if kind == "enum":
         return None if to_enum(quote, [str(value)]) else f"{value!r} is not in the quote"
     text = str(value)

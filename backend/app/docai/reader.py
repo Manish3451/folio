@@ -281,20 +281,20 @@ def _escalate(
             doc.cost_usd = round(doc.cost_usd + cost, 6)
         except (BudgetExceeded, ProviderError) as e:
             blocked = f"the vision model failed ({e})"
-    for i, (page, _, reason) in enumerate(poor):
+    for i, (page, _, problem) in enumerate(poor):
         lines = _vlm_lines(texts[i], page) if not blocked and i < len(texts) else []
         if lines:
             out[page.number] = page.model_copy(update={
                 "strategy": "vlm", "lines": lines, "mean_confidence": VLM_LINE_CONFIDENCE, "low_quality": False,
-                "strategy_reason": f"OCR was poor ({reason}), read with the vision model ({vlm.name})",
+                "strategy_reason": f"{problem}, read with the vision model ({vlm.name})",
             })  # fmt: skip
             continue
         why = blocked or "the vision model returned no text"
         out[page.number] = page.model_copy(update={
             "low_quality": True,
-            "strategy_reason": f"OCR was poor ({reason}) and {why}: kept the OCR text, needs a human check",
+            "strategy_reason": f"{problem} and {why}: kept what was read, needs a human check",
         })  # fmt: skip
-        doc.warnings.append(f"page {page.number}: low quality ({reason})")
+        doc.warnings.append(f"page {page.number}: low quality ({problem})")
     return out
 
 
@@ -323,7 +323,9 @@ def read_document(
         seconds[page.number] = time.perf_counter() - started
         reason = poor_reason(page)
         if reason:
-            poor.append((page, renders[page.number], reason))
+            off = ocr is None and page.strategy == "ocr"
+            problem = page.strategy_reason if off else f"OCR was poor ({reason})"
+            poor.append((page, renders[page.number], problem))
             return
         pages[page.number] = page
         if on_page:
