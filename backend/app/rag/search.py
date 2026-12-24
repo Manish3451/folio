@@ -1,7 +1,7 @@
 """Search over chunks: keyword (free), vector, hybrid, hybrid + rerank.
 
-    query ─┬─ keyword: Postgres full-text   tsv @@ websearch_to_tsquery    ranked by ts_rank_cd
-           │                                 (BM25-like: term counts, closeness, length normalised)
+    query ─┬─ keyword: Postgres full-text   BM25 over the chunks' tsvectors (see keyword_search)
+           │                                 rare words (an invoice number) count far more than common ones
            ├─ vector:  pgvector cosine      embedding <=> query_vector      (needs an embedder)
            │
            ├─ hybrid:  reciprocal rank fusion   score = Σ 1 / (60 + rank in each list)
@@ -16,7 +16,6 @@ Filters: org (always, even though RLS already applies: two locks), document ids,
 
 from __future__ import annotations
 
-import re
 import uuid
 from dataclasses import dataclass
 from typing import Any
@@ -29,9 +28,10 @@ from app.ports import EmbeddingPort, RerankerPort
 
 RRF_K = 60  # the constant from the original RRF paper (Cormack et al., 2009)
 CANDIDATES = 30  # how many results each list contributes before fusing / reranking
-# ts_rank_cd normalisation bit 1: divide by 1 + log(document length), so long chunks don't win by size.
-LENGTH_NORMALISATION = 1
-_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
+# BM25 constants (Robertson and Zaragoza's usual defaults): k1 caps how much one term can add,
+# b says how strongly long chunks are pulled down.
+BM25_K1 = 1.2
+BM25_B = 0.75
 
 
 @dataclass(frozen=True)
@@ -57,16 +57,6 @@ class Filters:
         return " AND ".join(where), params
 
 
-def or_query(query: str) -> str:
-    """ "What are the payment terms?" -> "What or are or the or payment or terms".
-
-    websearch_to_tsquery joins words with AND, so a long question would only match chunks holding
-    every word. OR finds any of them; ts_rank_cd still ranks chunks with more (and closer) matches higher.
-    Stop words like "what" and "the" are dropped by Postgres itself.
-    """
-    return " or ".join(_WORD.findall(query))
-
-
 _SELECT = "SELECT c.id, c.document_id, d.filename, c.page_from, c.page_to, c.text"
 
 
@@ -90,19 +80,36 @@ def _hits(rows: Any, *, keyword: bool) -> list[Hit]:
 
 
 def keyword_search(session: Session, query: str, filters: Filters, limit: int) -> list[Hit]:
-    words = or_query(query)
-    if not words:
-        return []
+    """BM25 in Postgres. Plain ts_rank_cd has no idea which words are rare, so "invoice" (on every page)
+    weighed as much as "A17550" (on one). BM25 weights each query word by how few chunks contain it:
+
+        score(chunk) = Σ over query words in the chunk of  idf(word) x (k1 + 1) / (1 + k1 x (1 - b + b x len/avg_len))
+        idf(word)    = ln(1 + (N - n + 0.5) / (n + 0.5))      N = chunks in the org, n = chunks with the word
+
+    The query words come from to_tsvector on the question itself, so they are split and stemmed exactly
+    like the stored chunks ("BL-233653" becomes the same lexemes on both sides). Word counts inside a
+    chunk are treated as 1 (a tsvector match), which suits short chunks. ts_stat gives n per word.
+    """
     where, params = filters.sql()
+    stat_sql = f"SELECT tsv FROM chunks WHERE org_id = '{uuid.UUID(str(filters.org_id))}'"  # a UUID: safe to inline
     sql = text(
-        f"""{_SELECT}, ts_rank_cd(c.tsv, q, {LENGTH_NORMALISATION}) AS score
-        FROM chunks c JOIN documents d ON d.id = c.document_id,
-             websearch_to_tsquery('english', :query) q
-        WHERE {where} AND c.tsv @@ q
-        ORDER BY score DESC, c.id
+        f"""WITH terms AS (SELECT DISTINCT lexeme FROM unnest(to_tsvector('english', :query))),
+             corpus AS (SELECT count(*) AS n, greatest(avg(length(tsv)), 1) AS avg_len
+                        FROM chunks WHERE org_id = :org_id),
+             weights AS (SELECT t.lexeme, ln(1 + (corpus.n - s.ndoc + 0.5) / (s.ndoc + 0.5)) AS idf
+                         FROM terms t JOIN ts_stat(:stat_sql) s ON s.word = t.lexeme, corpus)
+        {_SELECT},
+            sum(w.idf) * ({BM25_K1} + 1)
+              / (1 + {BM25_K1} * (1 - {BM25_B} + {BM25_B} * length(c.tsv) / corpus.avg_len)) AS score
+        FROM chunks c JOIN documents d ON d.id = c.document_id
+             JOIN weights w ON c.tsv @@ quote_literal(w.lexeme)::tsquery
+             CROSS JOIN corpus
+        WHERE {where}
+        GROUP BY c.id, c.document_id, d.filename, c.page_from, c.page_to, c.text, c.tsv, corpus.avg_len
+        ORDER BY score DESC, d.filename, c.page_from, c.id
         LIMIT :limit"""
     )
-    rows = session.execute(sql, {**params, "query": words, "limit": limit})
+    rows = session.execute(sql, {**params, "query": query, "stat_sql": stat_sql, "limit": limit})
     return _hits(rows, keyword=True)
 
 
