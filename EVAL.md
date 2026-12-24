@@ -33,9 +33,12 @@ The answer key is the generator's own data: we drew each page from those values,
 
 | search (questions-synthetic) | Recall@1 | Recall@5 | Recall@10 | Citation accuracy | answered |
 |---|---|---|---|---|---|
-| E-keyword (Postgres full text) | 0.38 | 0.47 | 0.55 | 48.0% | 33/60 |
-| E-hybrid (+ local bge-small embeddings) | 0.25 | 0.52 | 0.58 | 54.2% | 25/60 |
-| E-hybrid-rerank (+ local cross-encoder) | 0.58 | 0.65 | 0.67 | 52.4% | 33/60 |
+| E-keyword (Postgres full text, BM25) | 0.63 | 0.95 | 0.97 | 73.9% | 40/60 |
+| E-hybrid (+ local bge-small embeddings) | 0.45 | 0.68 | 0.70 | 80.6% | 18/60 |
+| E-hybrid-rerank (+ local cross-encoder) | 0.77 | 0.95 | 0.98 | 72.5% | 42/60 |
+
+Search rows re-measured at commit `9946e27`, after the BM25 fix described below. Before it (commit `4c72c34`,
+plain `ts_rank_cd`): keyword R@5 0.47, hybrid 0.52, hybrid + rerank 0.65.
 | TARGET | - | ≥ 0.90 | - | ≥ 95% | - |
 
 All three search runs were free: the embedder and the reranker are local CPU models. A citation counts
@@ -93,7 +96,7 @@ Cases 1-7, 9 and 10 come from the invoice run. Case 8 is API behaviour, so it wa
 
 ## What failed and why
 
-- **Search is the weak part.** Recall@5 is 0.47-0.65 against a target of 0.90, and citation accuracy is about 50% against 95%. Almost every invoice question ("What is the total on invoice A17550?") returned the same 3 invoices. Keyword search ORs every word of the question and ranks with `ts_rank_cd`, which has no IDF: a rare invoice number weighs no more than "invoice", "total" or "amount", which appear on every page. Measured: a chunk with the id scored 0.16, and a chunk without it but with more common words scored 0.35. Also, `BL-233653` becomes `'bl' <-> '-233653'`, so the hyphen turns into a minus sign. Claim questions with distinctive words (exclusions, policy numbers) reached Recall@1 = 1.0.
+- **Search: fixed ranking, citations still short of target.** The first run ranked keyword hits with plain `ts_rank_cd`, which has no IDF: a rare invoice number weighed no more than "invoice" or "total", so almost every invoice question returned the same 3 invoices (R@5 0.47). Keyword search is now BM25 (each query word weighted by how few chunks contain it, from `ts_stat`; query words tokenised exactly like the chunks, so `BL-233653` matches). R@5 is now 0.95, above the 0.90 target. Two things are still weak: (1) the small local embedding model is poor at ids and numbers, so hybrid fusion pulls good keyword hits down (R@5 0.68), and the reranker is needed to recover them; keyword alone is the better free default; (2) citation accuracy is 72-81% against a 95% target, because the free extractive answer only quotes sentences sharing words with the question and answers 40/60; an LLM-drafted answer (paid, not run) is the planned fix.
 - **Scans are the hardest rendition** (95.4% field accuracy, 15.4% of clean scans sent to review). The errors come from OCR: dropped spaces ("MakebelieveCourier GmbH"), a comma read as a dot (subtotal 6,083.90 read as 60,390.00, which the arithmetic check then caught), "Septernber" (failed the evidence check), "Ciinic".
 - **Boxed form scans** lose several fields at once. An empty "Currency" box takes the tax id from the next box. The vendor name becomes "NI3" or "EI". A totals box is read as an extra line item.
 - **Claim forms (85.7%)**: `incident_description` is wrong on 20/20 only because the trailing full stop is dropped. The eval compares text after casefolding and squashing spaces, and it does not remove punctuation.

@@ -37,7 +37,10 @@ def modes(session: Session, ctx: OrgContext, settings: Settings) -> api.SearchMo
         available.append("hybrid")
         if on.get("rerank"):
             available.append("hybrid_rerank")
-    return api.SearchModesOut(available=available, default="hybrid" if "hybrid" in available else "keyword")
+    # Measured on the SYNTHETIC questions (EVAL.md): BM25 keyword R@5 0.95, hybrid with the small local
+    # embedder 0.68, hybrid + rerank 0.95 with a better R@1. So hybrid alone is never the default.
+    default: SearchMode = "hybrid_rerank" if "hybrid_rerank" in available else "keyword"
+    return api.SearchModesOut(available=available, default=default)
 
 
 def ask(session: Session, ctx: OrgContext, settings: Settings, body: api.AskRequest) -> Answer:
