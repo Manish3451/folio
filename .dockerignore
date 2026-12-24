@@ -1,0 +1,10 @@
+**/node_modules
+backend/.venv
+backend/data
+backend/static
+**/__pycache__
+**/.pytest_cache
+.ruff_cache
+.git
+**/.env
+design
