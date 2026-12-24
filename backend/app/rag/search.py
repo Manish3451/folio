@@ -58,7 +58,7 @@ class Filters:
 
 
 def or_query(query: str) -> str:
-    """"What are the payment terms?" -> "What or are or the or payment or terms".
+    """ "What are the payment terms?" -> "What or are or the or payment or terms".
 
     websearch_to_tsquery joins words with AND, so a long question would only match chunks holding
     every word. OR finds any of them; ts_rank_cd still ranks chunks with more (and closer) matches higher.

@@ -124,7 +124,11 @@ def text_chunks(doc: ParsedDoc) -> list[ChunkDraft]:
         sections, section = _page_sections(lines, section)
         for name, body in sections:
             for group in pack_lines(body):
-                out.append(ChunkDraft(page_from=page.number, page_to=page.number, kind="text", text="\n".join(group), section=name))
+                out.append(
+                    ChunkDraft(
+                        page_from=page.number, page_to=page.number, kind="text", text="\n".join(group), section=name
+                    )
+                )
     return out
 
 
