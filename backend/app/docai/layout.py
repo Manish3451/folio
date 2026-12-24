@@ -26,6 +26,7 @@ from app.domain.parsed import Box, Line, Page
 ROW_TOLERANCE = 0.5  # share of the line height two middles may differ by and still be one row
 SEGMENT_GAP = 0.8  # a gap wider than this many line heights starts a new Line
 GLYPH_SPACE_GAP = 0.1  # between single glyphs: a gap wider than this many line heights is a space
+GLYPH_COLUMN_GAP = 0.45  # ... and wider than this is two spaces (a small column gap, kept visible)
 
 
 @dataclass
@@ -84,7 +85,8 @@ def segment_text(segment: list[Piece], glyphs: bool) -> str:
     height = median(p.height for p in segment) or 1.0
     text = segment[0].text
     for prev, p in zip(segment, segment[1:], strict=False):
-        text += (" " if p.left - prev.right > GLYPH_SPACE_GAP * height else "") + p.text
+        gap = p.left - prev.right
+        text += ("  " if gap > GLYPH_COLUMN_GAP * height else " " if gap > GLYPH_SPACE_GAP * height else "") + p.text
     return text
 
 

@@ -41,7 +41,7 @@ def norm(s: str) -> str:
 
 def label_pattern(label: str) -> str:
     """A printed label as a regex: any spacing between its words, and it must end at a word edge."""
-    words = [re.escape(w) for w in norm(label).replace(":", " ").split()]
+    words = [re.escape(w.strip(".")) + r"\.?" for w in norm(label).replace(":", " ").split() if w.strip(".")]
     return r"\s*".join(words) + r"(?![a-z0-9])" if words else r"(?!)"
 
 
@@ -130,7 +130,10 @@ _MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun",
 _MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
 _DATE_PATTERNS = [
     ("ymd", re.compile(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)")),
-    ("dmy_text", re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[\s\-/]+{_MON}[\s,\-/]+(\d{{4}}|\d{{2}})(?!\d)", re.I)),
+    (
+        "dmy_text",
+        re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[\s\-/]+{_MON}[\s,\-/]+(\d{{4}}|\d{{2}})(?!\d)", re.I),
+    ),
     ("mdy_text", re.compile(rf"\b{_MON}\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})(?!\d)", re.I)),
     ("numeric", re.compile(r"(?<![\d/.-])(\d{1,2})([/.-])(\d{1,2})\2(\d{4}|\d{2})(?![\d/])")),
 ]

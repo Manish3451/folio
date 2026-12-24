@@ -12,6 +12,9 @@ Two callers:
 - read_table(page, columns, stop_labels): schema driven. The header is the row whose cells match
   the most column labels of a table FieldSpec; cells keep their Lines, so every cell value gets
   its own evidence box ("line_items[2].amount").
+- read_receipt_items(page, columns): till-receipt style, no header row:
+      Printer maintenance visit                ← description (the row above)
+        1.5 x 23.69                  35.54     ← quantity x unit price, amount on the right
 - detect_tables(page): no schema. A row of 3+ word-only cells followed by rows with numbers. The
   reader stores these in ParsedDoc.tables for search and display.
 """
@@ -146,7 +149,33 @@ def read_table(page: Page, columns: list[FieldSpec], stop_labels: list[str]) -> 
     def is_row(cells: Cells) -> bool:
         return bool(numeric & cells.keys()) if numeric else len(cells) >= 2
 
-    return TableRows(page=page.number, columns=cols, rows=_collect(page_rows, start, cols, stop_labels, is_row, text_key))
+    body = _collect(page_rows, start, cols, stop_labels, is_row, text_key)
+    return TableRows(page=page.number, columns=cols, rows=body)
+
+
+_QTY_X_PRICE = re.compile(r"^\s*(\d[\d.,]*)\s*[x×@]\s*((?:[$€£]\s*)?\d[\d.,]*)\s*$", re.I)
+
+
+def read_receipt_items(page: Page, columns: list[FieldSpec]) -> TableRows | None:
+    """Items printed as "description" over "qty x price ... amount". Needs columns shaped like
+    (text, number, money, money): description, quantity, unit price, amount, in schema order."""
+    text_col = next((c for c in columns if c.type == "text"), None)
+    qty_col = next((c for c in columns if c.type in ("number", "integer")), None)
+    money = [c for c in columns if c.type == "money"]
+    if text_col is None or qty_col is None or len(money) != 2:
+        return None
+    page_rows = rows(page)
+    found = TableRows(page=page.number, columns=[])
+    for i, row in enumerate(page_rows[1:], start=1):
+        m = _QTY_X_PRICE.match(row[0].text)
+        above = page_rows[i - 1]
+        if m is None or len(row) != 2 or len(above) != 1 or not re.search(r"[A-Za-z]{2}", above[0].text):
+            continue
+        # each cell quotes the exact part of the line it came from ("23.69" out of "1.5 x 23.69")
+        qty, price = (row[0].model_copy(update={"text": g}) for g in m.groups())
+        found.rows.append({text_col.name: [above[0]], qty_col.name: [qty], money[0].name: [price],
+                           money[1].name: [row[1]]})  # fmt: skip
+    return found if found.rows else None
 
 
 def _word_cell(line: Line) -> bool:
