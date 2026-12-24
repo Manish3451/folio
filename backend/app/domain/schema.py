@@ -30,6 +30,9 @@ class FieldSpec(BaseModel):
     labels: list[str] = Field(default_factory=list)  # printed labels that precede the value
     enum_values: list[str] = Field(default_factory=list)  # for type="enum"
     columns: list[FieldSpec] = Field(default_factory=list)  # for type="table": one spec per column
+    # The value may be printed WITHOUT a label as the letterhead (the big name at the top of page 1),
+    # e.g. a vendor or insurer name. Used by the free rules only when no label matched.
+    letterhead: bool = False
 
 
 class DocSchema(BaseModel):
