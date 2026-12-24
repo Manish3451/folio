@@ -149,7 +149,7 @@ def score_questions(
     reranker: Any,
 ) -> list[QuestionResult]:
     """Index the corpus into a temporary org, ask every question, then delete the org."""
-    from app.db.models import Document, Org
+    from app.db.models import Document, LineRow, Org, PageRow
     from app.db.session import org_session, system_session
     from app.rag.ask import answer
     from app.rag.chunking import chunk_document
@@ -178,6 +178,30 @@ def score_questions(
                         page_count=len(c.doc.pages),
                     )
                 )
+            s.flush()
+            lines = []
+            for c in corpus:  # pages + lines: ask() checks every quote against the stored page text
+                for page in c.doc.pages:
+                    page_id = uuid.uuid4()
+                    s.add(
+                        PageRow(
+                            id=page_id,
+                            document_id=c.document_id,
+                            org_id=org_id,
+                            number=page.number,
+                            width=page.width,
+                            height=page.height,
+                            strategy=page.strategy,
+                        )
+                    )
+                    lines += [
+                        LineRow(
+                            page_id=page_id, document_id=c.document_id, org_id=org_id, number=ln.number, text=ln.text
+                        )
+                        for ln in page.lines
+                    ]
+            s.flush()
+            s.add_all(lines)
             s.flush()
             for c in corpus:
                 index_document(s, org_id, c.document_id, chunk_document(c.doc, c.extraction), embedder)
