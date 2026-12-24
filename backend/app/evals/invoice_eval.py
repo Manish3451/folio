@@ -203,6 +203,7 @@ def aggregate(results: list[InvoiceResult], cost_usd: float) -> tuple[EvalMetric
         Section("Planted errors", _planted_lines(planted)),
         Section("Letters and the locked PDF", _special_lines(results)),
         Section("The 10 worst invoices", _worst_lines(invoices)),
+        Section("Tiny eval (the EVAL.md cases that run in-process)", tiny_cases(results)),
     ]
     return metrics, per_field_acc, sections
 
@@ -262,3 +263,111 @@ def _worst_lines(invoices: list[InvoiceResult]) -> list[str]:
         )
         out += [f"  - {line}" for line in (r.score.problems if r.score else [])[:8]]
     return out or ["- none: every invoice was fully right"]
+
+
+def _first(results: list[InvoiceResult], test: Callable[[InvoiceResult], bool]) -> InvoiceResult | None:
+    return next((r for r in results if test(r)), None)
+
+
+def _fields_line(r: InvoiceResult) -> str:
+    b = r.score.buckets.values() if r.score else []
+    return f"{sum(x in ('right', 'absent') for x in b)}/{len(b)} fields right"
+
+
+def _status_line(r: InvoiceResult) -> str:
+    p = r.processed
+    reasons = ", ".join(p.decision.reasons) if p.decision else p.error_code or ""
+    warns = [c.name for c in p.checks if c.status == "warn"]
+    return f"{p.status}" + (f" [{reasons}]" if reasons else "") + (f", warnings: {', '.join(warns)}" if warns else "")
+
+
+def tiny_cases(results: list[InvoiceResult]) -> list[str]:
+    """EVAL.md's tiny cases, each answered by the FIRST matching file of this run (so it is reproducible).
+    Case 8 (Idempotency-Key) is an API behaviour and is not part of this in-process run."""
+    inv = [r for r in results if r.row["kind"] == "invoice"]
+    clean = [r for r in inv if not r.planted]
+
+    def planted(kind: str) -> InvoiceResult | None:
+        return _first(inv, lambda r: bool(r.planted) and r.planted["kind"] == kind)
+
+    cases: list[
+        tuple[str, str, InvoiceResult | None, Callable[[InvoiceResult], bool], Callable[[InvoiceResult], str]]
+    ] = [
+        (
+            "clean text PDF invoice (classic layout)",
+            "status done, every field right",
+            _first(clean, lambda r: r.row["rendition"] == "clean" and r.row["layout"] == "classic_left"),
+            lambda r: r.processed.status == "done" and bool(r.score and r.score.exact),
+            lambda r: f"{_status_line(r)}; {_fields_line(r)}",
+        ),
+        (
+            "office scan invoice",
+            "status done, OCR strategy on page 1",
+            _first(clean, lambda r: r.row["rendition"] == "scan"),
+            lambda r: r.processed.status == "done" and r.processed.strategies[:1] == ["ocr"],
+            lambda r: f"{_status_line(r)}; page 1 read by {'/'.join(r.processed.strategies) or '-'}; {_fields_line(r)}",
+        ),
+        (
+            "tilted phone photo invoice",
+            'fields right, or needs_review "low confidence"',
+            _first(clean, lambda r: r.row["rendition"] == "photo"),
+            lambda r: (
+                bool(r.score and r.score.exact)
+                or bool(r.processed.decision and "low confidence" in r.processed.decision.reasons)
+            ),
+            lambda r: f"{_status_line(r)}; {_fields_line(r)}",
+        ),
+        (
+            "total wrong by swapped digits",
+            "needs_review, reason arithmetic",
+            planted("swapped_total"),
+            lambda r: bool(r.caught),
+            _status_line,
+        ),
+        (
+            "line items do not add up to subtotal",
+            "needs_review, reason arithmetic",
+            planted("lines_mismatch"),
+            lambda r: bool(r.caught),
+            _status_line,
+        ),
+        (
+            "invoice number missing",
+            "needs_review, reason missing field",
+            planted("missing_invoice_number"),
+            lambda r: bool(r.caught),
+            _status_line,
+        ),
+        (
+            "issue date in the future",
+            "warning dates.not_future",
+            planted("future_issue_date"),
+            lambda r: bool(r.caught),
+            _status_line,
+        ),
+        (
+            "vendor letter (not an invoice)",
+            "type unknown, needs_review",
+            _first(results, lambda r: r.row["kind"] == "letter"),
+            lambda r: r.processed.doc_type == "unknown" and r.processed.status == "needs_review",
+            lambda r: f"type {r.processed.doc_type}, {_status_line(r)}",
+        ),
+        (
+            "password-protected PDF",
+            "status failed, clear error",
+            _first(results, lambda r: r.row["kind"] == "locked"),
+            lambda r: r.processed.error_code == "password_protected",
+            lambda r: (
+                f"failed, {r.processed.error_code}: {r.processed.error}" if r.processed.error_code else _status_line(r)
+            ),
+        ),
+    ]
+    rows, passed, ran = [], 0, 0
+    for name, expected, r, ok, got in cases:
+        if r is None:
+            rows.append([name, expected, "no such file in this run", "-"])
+            continue
+        ran += 1
+        passed += ok(r)
+        rows.append([f"{name} ({r.row['file']})", expected, got(r), "pass" if ok(r) else "FAIL"])
+    return table(["input (SYNTHETIC)", "expected", "got", "pass?"], rows) + ["", f"Score: {passed} / {ran}."]
