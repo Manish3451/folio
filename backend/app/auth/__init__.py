@@ -1,8 +1,8 @@
 """Authentication: who is calling (a person with a token, or an API key), and in which org.
 
-    Authorization: Bearer <supabase jwt> ──▶ SupabaseJWTAuth ─┐
-    X-Dev-User: email (dev only)         ──▶ DevAuth         ─┼──▶ Principal ──▶ OrgContext (org + role)
-    Authorization: Bearer fol_live_…     ──▶ api key lookup  ─┘
+Authorization: Bearer <supabase jwt> ──▶ SupabaseJWTAuth ─┐
+X-Dev-User: email (dev only)         ──▶ DevAuth         ─┼──▶ Principal ──▶ OrgContext (org + role)
+Authorization: Bearer fol_live_…     ──▶ api key lookup  ─┘
 """
 
 from __future__ import annotations
