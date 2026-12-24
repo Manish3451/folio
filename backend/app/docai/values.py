@@ -42,7 +42,10 @@ def norm(s: str) -> str:
 def label_pattern(label: str) -> str:
     """A printed label as a regex: any spacing between its words, and it must end at a word edge."""
     words = [re.escape(w.strip(".")) + r"\.?" for w in norm(label).replace(":", " ").split() if w.strip(".")]
-    return r"\s*".join(words) + r"(?![a-z0-9])" if words else r"(?!)"
+    if not words:
+        return r"(?!)"
+    edge = r"(?![a-z0-9])" if label.rstrip(" .:")[-1:].isalnum() else ""  # "p.o. #PO-1" has no edge after "#"
+    return r"\s*".join(words) + edge
 
 
 def humanize(name: str) -> str:
@@ -100,11 +103,17 @@ def _number_tokens(text: str) -> list[tuple[float, bool, bool]]:
 
 def numbers_in(text: str) -> list[float]:
     """Every number in a text, ids and dates included: "$2,400.00 after 2 hrs" → [2400.0, 2.0]."""
-    return [v for v in (parse_number(m.group()) for m in _NUMBER.finditer(text)) if v is not None]
+    return [v for v in (parse_number(m.group()) for m in _NUMBER.finditer(_unglue(text))) if v is not None]
+
+
+def _unglue(text: str) -> str:
+    """OCR often drops the space in "EUR1500.23"; put it back so the number stands alone."""
+    return re.sub(r"(?<![A-Za-z])([A-Z]{3})(?=\d)", r"\1 ", text)
 
 
 def to_money(text: str) -> float | None:
     """The amount in a text: a number with a currency sign or 2 decimals first, else the first number."""
+    text = _unglue(text)
     tokens = [t for t in _number_tokens(text) if not t[1]]
     money = [t for t in tokens if t[2]]
     pick = money[0] if money else (tokens[0] if tokens else None)
@@ -198,7 +207,7 @@ def to_enum(text: str, values: list[str]) -> str | None:
 
 
 def to_text(text: str) -> str | None:
-    t = re.split(r"\s{2,}", text.strip(" \t:#-|"), maxsplit=1)[0].strip()  # a column gap ends the value
+    t = re.split(r"\s{2,}", text.strip(" \t:#-|.,;"), maxsplit=1)[0].strip()  # a column gap ends the value
     return None if t.lower() in NONE_WORDS else t
 
 

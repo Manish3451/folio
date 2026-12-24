@@ -273,7 +273,7 @@ def _letterhead(doc: ParsedDoc, schema: DocSchema, labels: _Labels, skip: set[Li
             continue
         if line.box is None and line.number > 5:
             continue
-        name = re.split(r"\s{2,}|\s\|\s", line.text.strip())[0].strip()
+        name = re.split(r"\s{2,}|\s*\|\s*", line.text.strip())[0].strip()
         t = norm(name)
         letters = sum(c.isalpha() for c in t)
         if letters < 3 or sum(c.isdigit() for c in t) > 0.2 * len(t) or re.search(r"@|www\.|https?:", t):
