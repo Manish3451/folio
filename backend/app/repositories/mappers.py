@@ -190,3 +190,16 @@ def check_row(extraction_id: uuid.UUID, org_id: uuid.UUID, c: CheckResult) -> Ch
         field_paths=list(c.field_paths),
         expected=c.expected,
     )
+
+
+def check_result(row: CheckRow) -> CheckResult:
+    return CheckResult(
+        name=row.name,
+        kind=row.kind,  # type: ignore[arg-type]
+        status=row.status,  # type: ignore[arg-type]
+        blocking=row.blocking,
+        message=row.message,
+        reason=row.reason,  # type: ignore[arg-type]
+        field_paths=list(row.field_paths or []),
+        expected=row.expected,
+    )

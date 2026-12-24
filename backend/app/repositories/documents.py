@@ -88,9 +88,7 @@ class DocumentRepository(OrgRepository):
             stmt = stmt.where(Document.status == f.status)
         if cursor:
             at, row_id = decode_cursor(cursor)
-            stmt = stmt.where(
-                or_(Document.created_at < at, and_(Document.created_at == at, Document.id < row_id))
-            )
+            stmt = stmt.where(or_(Document.created_at < at, and_(Document.created_at == at, Document.id < row_id)))
         stmt = stmt.order_by(Document.created_at.desc(), Document.id.desc()).limit(limit + 1)
         return list(self.session.scalars(stmt).all())
 
@@ -168,7 +166,9 @@ class DocumentRepository(OrgRepository):
     def lines_of_page(self, page_id: uuid.UUID) -> list[LineRow]:
         return list(
             self.session.scalars(
-                select(LineRow).where(LineRow.org_id == self.org_id, LineRow.page_id == page_id).order_by(LineRow.number)
+                select(LineRow)
+                .where(LineRow.org_id == self.org_id, LineRow.page_id == page_id)
+                .order_by(LineRow.number)
             ).all()
         )
 
@@ -209,11 +209,11 @@ class DocumentRepository(OrgRepository):
         )
 
     def page_read_counts(self, document_ids: list[uuid.UUID], since: datetime) -> dict[uuid.UUID, int]:
-        """Pages read so far per in-flight document (one "page.read" event per page)."""
+        """Pages read so far per in-flight document: distinct pages with a "page.read" event (retries repeat)."""
         if not document_ids:
             return {}
         rows = self.session.execute(
-            select(Event.document_id, func.count())
+            select(Event.document_id, func.count(func.distinct(Event.data["page"].astext)))
             .where(
                 Event.org_id == self.org_id,
                 Event.document_id.in_(document_ids),

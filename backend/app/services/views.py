@@ -46,7 +46,12 @@ SIGNED_URL_SECONDS = 600
 
 def org_out(org: Org) -> api.OrgOut:
     return api.OrgOut(
-        id=org.id, name=org.name, plan=org.plan, region=org.region, settings=org.settings or {}, created_at=org.created_at
+        id=org.id,
+        name=org.name,
+        plan=org.plan,
+        region=org.region,
+        settings=org.settings or {},
+        created_at=org.created_at,
     )
 
 
@@ -115,7 +120,9 @@ def page_detail(p: PageRow, lines: list[LineRow], storage: StoragePort) -> api.P
     return api.PageDetail(
         **page_summary(p).model_dump(),
         image_url=url,
-        lines=[api.LineOut(number=ln.number, text=ln.text, confidence=ln.confidence, box=box_of(ln.box)) for ln in lines],
+        lines=[
+            api.LineOut(number=ln.number, text=ln.text, confidence=ln.confidence, box=box_of(ln.box)) for ln in lines
+        ],
     )
 
 
@@ -134,10 +141,7 @@ def check_out(c: CheckRow) -> api.CheckOut:
 
 def _mentions(path: str, check: CheckRow) -> bool:
     """A check mentions a field when it names that path, or its table (line_items covers line_items[2].amount)."""
-    for p in check.field_paths or []:
-        if path == p or path.startswith(p + "[") or path.startswith(p + "."):
-            return True
-    return False
+    return any(path == p or path.startswith(p + "[") or path.startswith(p + ".") for p in check.field_paths or [])
 
 
 def field_out(f: FieldRow, checks: list[CheckRow]) -> api.FieldOut:

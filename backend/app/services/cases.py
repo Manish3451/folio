@@ -36,7 +36,9 @@ def create_case(session: Session, ctx: OrgContext, body: api.CaseCreate) -> api.
     case = Case(org_id=ctx.org_id, kind=body.kind, title=body.title.strip(), status="open", created_by=ctx.user_id)
     session.add(case)
     session.flush()
-    events.record(session, ctx.org_id, "case.created", f"case {case.title} opened", case_id=case.id, actor_id=ctx.user_id)
+    events.record(
+        session, ctx.org_id, "case.created", f"case {case.title} opened", case_id=case.id, actor_id=ctx.user_id
+    )
     session.refresh(case)
     return case_summary(case, [], [])
 
@@ -135,7 +137,12 @@ def recheck(session: Session, org_id: uuid.UUID, case_id: uuid.UUID) -> list[uui
             session,
             org_id,
             "case.updated",
-            {"case_id": str(case.id), "title": case.title, "status": new_status, "failed_checks": [r.name for r in failed]},
+            {
+                "case_id": str(case.id),
+                "title": case.title,
+                "status": new_status,
+                "failed_checks": [r.name for r in failed],
+            },
         )
     session.flush()
     return job_ids

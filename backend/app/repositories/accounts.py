@@ -46,7 +46,9 @@ class AccountsDirectory:
     def accept_invitations(self, user: User) -> int:
         """Turn every open invitation for this email into a membership (first sign-in after an invite)."""
         invites = self.session.scalars(
-            select(Invitation).where(func.lower(Invitation.email) == user.email.lower(), Invitation.accepted_at.is_(None))
+            select(Invitation).where(
+                func.lower(Invitation.email) == user.email.lower(), Invitation.accepted_at.is_(None)
+            )
         ).all()
         for invite in invites:
             if self.session.get(Membership, (invite.org_id, user.id)) is None:

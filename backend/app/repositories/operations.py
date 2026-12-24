@@ -149,7 +149,5 @@ class EvalRepository(OrgRepository):
 
     def get(self, run_id: uuid.UUID) -> EvalRun | None:
         return self.session.scalar(
-            select(EvalRun).where(
-                EvalRun.id == run_id, (EvalRun.org_id == self.org_id) | EvalRun.org_id.is_(None)
-            )
+            select(EvalRun).where(EvalRun.id == run_id, (EvalRun.org_id == self.org_id) | EvalRun.org_id.is_(None))
         )

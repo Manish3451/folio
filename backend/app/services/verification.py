@@ -51,7 +51,11 @@ def schema_for(session: Session, org_id: uuid.UUID, extraction: Extraction) -> D
     """The exact schema version the extraction was made with (old results keep theirs)."""
     schemas = SchemaRepository(session, org_id)
     row: SchemaRow | None = schemas.get(extraction.schema_id) if extraction.schema_id else None
-    row = row or schemas.version(extraction.doc_type, extraction.schema_version) or schemas.active_for(extraction.doc_type)
+    row = (
+        row
+        or schemas.version(extraction.doc_type, extraction.schema_version)
+        or schemas.active_for(extraction.doc_type)
+    )
     return mappers.doc_schema(row) if row else None
 
 

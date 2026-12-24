@@ -204,9 +204,7 @@ def update_member(session: Session, ctx: OrgContext, user_id: uuid.UUID, body: a
         raise Conflict("an organisation needs at least one owner")
     m.role = body.role
     session.flush()
-    events.record(
-        session, ctx.org_id, "member.role", f"{m.user.email} is now {body.role}", actor_id=ctx.user_id
-    )
+    events.record(session, ctx.org_id, "member.role", f"{m.user.email} is now {body.role}", actor_id=ctx.user_id)
     return api.MemberOut(
         user_id=m.user_id,
         email=m.user.email,
@@ -258,7 +256,9 @@ def usage(session: Session, ctx: OrgContext, month: str | None) -> api.UsageOut:
         documents=sum(r.documents for r in rows),
         cost_usd=round(sum(r.cost_usd for r in rows), 6),
         spend_cap_usd=float(settings.get("spend_cap_usd", 0.0)),
-        days=[api.UsageDay(day=r.day, pages=r.pages, documents=r.documents, cost_usd=round(r.cost_usd, 6)) for r in rows],
+        days=[
+            api.UsageDay(day=r.day, pages=r.pages, documents=r.documents, cost_usd=round(r.cost_usd, 6)) for r in rows
+        ],
     )
 
 
