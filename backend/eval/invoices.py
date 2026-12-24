@@ -24,13 +24,14 @@ from eval import fakes
 LAYOUTS = ("classic_left", "right_header", "table_first", "two_column", "receipt", "boxed_form")
 ERROR_KINDS = ("swapped_total", "lines_mismatch", "missing_invoice_number", "future_issue_date", "due_before_issue")
 
-# Which verification rule should catch each planted error, and the review reason it should show.
-EXPECTED_CHECK: dict[str, tuple[str, str]] = {
-    "swapped_total": ("arithmetic.total", "arithmetic"),
-    "lines_mismatch": ("arithmetic.lines", "arithmetic"),
-    "missing_invoice_number": ("required", "missing field"),
-    "future_issue_date": ("dates.not_future", "business rule"),
-    "due_before_issue": ("dates.order", "business rule"),
+# Which verification rule should catch each planted error, the review reason it shows, and whether it is
+# blocking (sends the invoice to review) or a warning only (EVAL.md case 7: a future date is a warning).
+EXPECTED_CHECK: dict[str, tuple[str, str, bool]] = {
+    "swapped_total": ("arithmetic.total", "arithmetic", True),
+    "lines_mismatch": ("arithmetic.lines", "arithmetic", True),
+    "missing_invoice_number": ("required", "missing field", True),
+    "future_issue_date": ("dates.not_future", "business rule", False),
+    "due_before_issue": ("dates.order", "business rule", False),
 }
 FIXED_DATE = datetime(2026, 12, 1, tzinfo=UTC)  # PDF creation date, so files are byte-identical per seed
 _TABLE_HEADERS = (

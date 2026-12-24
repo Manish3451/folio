@@ -94,10 +94,14 @@ def generate_invoices(
         inv = make_invoice(rng, doc_id, layout, AS_OF, kind)
         path, tilt = _write_rendition(render_invoice(inv), rendition, rng, root / "files" / doc_id, i)
         rel = path.relative_to(out).as_posix()
-        planted = None
+        planted, expected = None, {"status": "done", "reasons": [], "warnings": []}
         if kind:
-            check, reason = EXPECTED_CHECK[kind]
-            planted = {"kind": kind, "check": check, "reason": reason}
+            check, reason, blocking = EXPECTED_CHECK[kind]
+            planted = {"kind": kind, "check": check, "reason": reason, "blocking": blocking}
+            if blocking:
+                expected = {"status": "needs_review", "reasons": [reason], "warnings": []}
+            else:
+                expected = {"status": "done", "reasons": [], "warnings": [check]}
         rows.append(
             {
                 "id": doc_id,
@@ -109,10 +113,7 @@ def generate_invoices(
                 "tilt_deg": round(tilt, 2),
                 "fields": inv.fields,
                 "planted_error": planted,
-                "expected": {
-                    "status": "needs_review" if planted else "done",
-                    "reasons": [planted["reason"]] if planted else [],
-                },
+                "expected": expected,
                 "synthetic": True,
             }
         )
