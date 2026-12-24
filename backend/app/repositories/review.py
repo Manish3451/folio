@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from sqlalchemy import and_, delete, func, or_, select
+from sqlalchemy import and_, any_, delete, func, or_, select
 
 from app.db.models import Case, CaseCheck, Correction, ReviewItem
 from app.repositories.base import OrgRepository, decode_cursor
@@ -38,7 +38,7 @@ class ReviewRepository(OrgRepository):
         if status:
             stmt = stmt.where(ReviewItem.status == status)
         if reason:
-            stmt = stmt.where(ReviewItem.reasons.any(reason))
+            stmt = stmt.where(any_(ReviewItem.reasons) == reason)
         if cursor:
             at, row_id = decode_cursor(cursor)
             stmt = stmt.where(

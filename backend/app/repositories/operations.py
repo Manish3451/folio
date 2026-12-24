@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, date, datetime, timedelta
 
-from sqlalchemy import func, select
+from sqlalchemy import any_, func, select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.db.models import EvalRun, Job, Usage, Webhook, WebhookDelivery
@@ -56,7 +56,7 @@ class WebhookRepository(OrgRepository):
         return list(
             self.session.scalars(
                 select(Webhook).where(
-                    Webhook.org_id == self.org_id, Webhook.enabled.is_(True), Webhook.events.any(event)
+                    Webhook.org_id == self.org_id, Webhook.enabled.is_(True), any_(Webhook.events) == event
                 )
             ).all()
         )
