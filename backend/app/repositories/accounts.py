@@ -75,6 +75,7 @@ class AccountsDirectory:
         self.session.flush()
         self.session.add(Membership(org_id=org.id, user_id=owner_id, role="owner"))
         self.session.flush()
+        self.session.refresh(org)
         return org
 
 

@@ -299,6 +299,7 @@ def send_to_review(
     if doc.status == "done":
         doc.status = "needs_review"
     session.flush()
+    session.refresh(item)
     events.record(
         session,
         ctx.org_id,

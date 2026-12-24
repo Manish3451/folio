@@ -175,6 +175,7 @@ def invite(session: Session, ctx: OrgContext, body: api.InvitationCreate) -> api
         invitation.role = body.role
         invitation.accepted_at = None
     session.flush()
+    session.refresh(invitation)
     events.record(session, ctx.org_id, "member.invited", f"{email} invited as {body.role}", actor_id=ctx.user_id)
     return _invite_out(invitation)
 

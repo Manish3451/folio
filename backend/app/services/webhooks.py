@@ -85,6 +85,7 @@ def create_webhook(session: Session, ctx: OrgContext, body: api.WebhookCreate) -
     )
     session.add(hook)
     session.flush()
+    session.refresh(hook)
     events.record(session, ctx.org_id, "webhook.created", f"webhook added for {hook.url}", actor_id=ctx.user_id)
     out = webhook_out(WebhookRepository(session, ctx.org_id), hook)
     return api.WebhookCreated(**out.model_dump(), secret=hook.secret)
@@ -194,6 +195,7 @@ def send_test(session: Session, ctx: OrgContext, platform: Platform, webhook_id:
     if not attempt(session, platform, delivery, hook):
         delivery.status = "failed"
     session.flush()
+    session.refresh(delivery)
     return delivery_out(delivery)
 
 
