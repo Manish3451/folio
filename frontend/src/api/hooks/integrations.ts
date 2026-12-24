@@ -12,8 +12,9 @@ import type {
 } from "../types";
 import { keys } from "./keys";
 
-export function useApiKeys() {
-  return useQuery({ queryKey: keys.apiKeys, queryFn: () => api.get<ApiKeyOut[]>("/v1/api-keys") });
+/** Admin-only on the server, so callers pass enabled=false for other roles instead of collecting a 403. */
+export function useApiKeys(enabled = true) {
+  return useQuery({ queryKey: keys.apiKeys, queryFn: () => api.get<ApiKeyOut[]>("/v1/api-keys"), enabled });
 }
 
 export function useCreateApiKey() {
@@ -32,8 +33,8 @@ export function useRevokeApiKey() {
   });
 }
 
-export function useWebhooks() {
-  return useQuery({ queryKey: keys.webhooks, queryFn: () => api.get<WebhookOut[]>("/v1/webhooks") });
+export function useWebhooks(enabled = true) {
+  return useQuery({ queryKey: keys.webhooks, queryFn: () => api.get<WebhookOut[]>("/v1/webhooks"), enabled });
 }
 
 export function useCreateWebhook() {

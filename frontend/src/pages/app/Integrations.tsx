@@ -180,9 +180,9 @@ export default function Integrations() {
   const { can } = useCurrent();
   const notify = useToast();
   const admin = can("admin");
-  const keys = useApiKeys();
+  const keys = useApiKeys(admin);
   const revoke = useRevokeApiKey();
-  const hooks = useWebhooks();
+  const hooks = useWebhooks(admin);
   const update = useUpdateWebhook();
   const del = useDeleteWebhook();
   const test = useTestWebhook();
@@ -206,7 +206,9 @@ export default function Integrations() {
       />
       {!admin ? <p className="note">Keys and webhooks are managed by admins.</p> : null}
       <Panel title="API keys">
-        {keys.isPending ? (
+        {!admin ? (
+          <EmptyState title="Admins only">Ask an admin to see or create API keys.</EmptyState>
+        ) : keys.isPending ? (
           <LoadingRows />
         ) : keys.isError ? (
           forbidden(keys.error) ? (
@@ -264,7 +266,9 @@ export default function Integrations() {
       </Panel>
       <div className="grid2">
         <Panel title="Webhooks" right={admin ? <Button onClick={() => setHookOpen(true)}>Add endpoint</Button> : null}>
-          {hooks.isPending ? (
+          {!admin ? (
+            <EmptyState title="Admins only">An admin can add endpoints that Folio calls when a document is done.</EmptyState>
+          ) : hooks.isPending ? (
             <LoadingRows />
           ) : hooks.isError ? (
             forbidden(hooks.error) ? <EmptyState title="Admins only" /> : <ErrorState error={hooks.error} onRetry={() => void hooks.refetch()} />
