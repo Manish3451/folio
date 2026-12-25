@@ -11,3 +11,5 @@ backend/.pytest_cache/
 .ruff_cache/
 frontend/dist/
 *.pyc
+.env.*
+!.env.example
